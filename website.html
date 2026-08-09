@@ -1,409 +1,574 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Arkitek JAS Portfolio</title>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arkitek JAS</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
-    />
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #333;
+      background: #fff;
+      font-size: 15px;
+      line-height: 1.6;
+    }
 
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      body {
-        font-family: "Arial", sans-serif;
-        line-height: 1.6;
-        color: #333;
-        background: #fff;
-        overflow-x: hidden;
-      }
-      .container {
-        max-width: 1400px;
-        margin: 0 auto;
-        padding: 0 40px;
-      }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+    p { margin-bottom: 14px; }
+    p:last-child { margin-bottom: 0; }
+    h1, h2, h3 { line-height: 1.2; }
 
-      header {
-        background-color: #050a0f;
-        padding: 25px 0;
-        width: 100%;
-      }
+    #menu-toggle { display: none; }
 
-      .nav-wrapper {
-        display: flex;
-        justify-content: flex-end;
-        align-items: center;
-      }
+    header {
+      background: white;
+      border-bottom: 1px solid #e0e0e0;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
 
-      nav ul {
-        list-style: none !important;
-        display: flex !important;
-        flex-direction: row !important;
-        flex-wrap: nowrap !important;
-        gap: 40px;
-      }
+    .topbar {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 30px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-      nav ul li a {
-        text-decoration: none;
-        color: #ffffff;
-        font-size: 15px;
-        font-weight: 500;
-        white-space: nowrap;
-        transition: 0.3s;
-      }
+    .site-name {
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
 
-      nav ul li a.active,
-      nav ul li a:hover {
-        color: #f1c40f;
-        border-bottom: 2px solid #f1c40f;
-        padding-bottom: 5px;
-      }
+    .main-nav a {
+      color: #555;
+      font-size: 14px;
+      margin-left: 28px;
+    }
 
-      .box {
-        display: flex;
-        flex-direction: row;
-        height: 550px;
-        position: relative;
-        width: 100%;
-        min-width: 1000px;
-      }
+    .main-nav a:hover { color: #111; }
 
-      .box-left {
-        width: 50%;
-        background: #1a1a1a;
-        color: white;
-        display: flex;
-        align-items: center;
-        padding-left: 6%;
-      }
+    /* hamburger — hidden unless mobile */
+    .menu-btn {
+      display: none;
+      cursor: pointer;
+      font-size: 22px;
+      color: #333;
+      user-select: none;
+    }
 
-      .box-right {
-        width: 50%;
-        background: #e3ddd3;
-        color: #333;
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        padding-right: 6%;
-      }
+    .mobile-nav {
+      display: none;
+      padding: 12px 30px 20px;
+      border-top: 1px solid #e8e8e8;
+      background: white;
+    }
 
-      .box-center-img {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        z-index: 10;
-        width: 320px;
-        height: 320px;
-        background: #000;
-        border: 6px solid #666;
-        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-      }
+    .mobile-nav a {
+      display: block;
+      padding: 11px 0;
+      font-size: 16px;
+      border-bottom: 1px solid #f0f0f0;
+      color: #333;
+    }
 
-      .box-center-img img {
-        width: 95%;
-        height: 95%;
-        object-fit: contain;
-        display: block;
-      }
+    #menu-toggle:checked ~ header .mobile-nav { display: block; }
 
-      .box-content {
-        z-index: 2;
-        max-width: 350px;
-      }
+    .hero {
+      background: #f8f8f6;
+      padding: 70px 30px;
+    }
 
-      .title-en {
-        font-size: 50px;
-        margin-bottom: 5px;
-        font-weight: bold;
-        line-height: 1.1;
-      }
-      .subtitle {
-        font-size: 16px;
-        border-bottom: 2px solid #f1c40f;
-        display: inline-block;
-        padding-bottom: 5px;
-        margin-bottom: 25px;
-        letter-spacing: 1.5px;
-      }
+    .hero-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
 
-      .box-list {
-        list-style: none;
-      }
-      .box-list li {
-        margin-bottom: 12px;
-        font-size: 18px;
-        display: flex;
-        align-items: center;
-        white-space: nowrap;
-      }
-      .box-left .box-list li::after {
-        content: " ○";
-        margin-left: 10px;
-        font-size: 14px;
-        opacity: 0.7;
-      }
-      .box-right .box-list li::before {
-        content: "• ";
-        margin-right: 10px;
-      }
+    .hero-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #999;
+      margin-bottom: 18px;
+    }
 
-      .title-cn {
-        font-size: 42px;
-        margin-bottom: 10px;
-      }
-      .subtitle-cn {
-        font-size: 22px;
-        margin-bottom: 20px;
-        color: #555;
-      }
+    .hero h1 {
+      font-size: 48px;
+      font-weight: bold;
+      color: #111;
+      margin-bottom: 18px;
+    }
 
-      .section {
-        padding: 80px 0;
-        border-bottom: 1px solid #eee;
-      }
-      .section h2 {
-        font-size: 28px;
-        margin-bottom: 30px;
-        font-weight: bold;
-      }
+    .hero .tagline {
+      color: #666;
+      font-size: 16px;
+      max-width: 420px;
+      margin-bottom: 30px;
+    }
 
-      .grid-3 {
-        display: flex;
-        gap: 20px;
-        margin-top: 20px;
-      }
-      .card {
-        flex: 1;
-        background: #fdfdfd;
-        border: 1px solid #eee;
-        padding: 30px;
-        display: flex;
-        align-items: center;
-        gap: 20px;
-        border-radius: 4px;
-      }
-      .icon-circle {
-        width: 50px;
-        height: 50px;
-        background: #0a1118;
-        color: white;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
 
-      .project-card {
-        flex: 1;
-        border: 1px solid #eee;
-        border-radius: 5px;
-        overflow: hidden;
-      }
-      .img-box {
-        height: 220px;
-        background: #ddd;
-      }
-      .img-box img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-      .p-label {
-        padding: 15px;
-        font-weight: bold;
-      }
+    .btn {
+      display: inline-block;
+      padding: 11px 22px;
+      font-size: 14px;
+      cursor: pointer;
+    }
 
-      .contact-flex {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 20px;
-        text-align: center;
-      }
+    .btn-filled {
+      background: #1a1a1a;
+      color: white;
+    }
+    .btn-filled:hover { background: #3a3a3a; }
 
-      .contact-item {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
+    .btn-ghost {
+      border: 1px solid #bbb;
+      color: #555;
+    }
+    .btn-ghost:hover { border-color: #555; color: #222; }
 
-      .emails {
-        display: flex;
-        gap: 40px;
-        flex-wrap: wrap;
-        justify-content: center;
-      }
 
-      footer {
-        opacity: 0.7;
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 40px 20px;
-        text-align: center;
-      }
-    </style>
-  </head>
-  <body>
-    <header>
-      <div class="container">
-        <div class="nav-wrapper">
-          <nav>
-            <ul>
-              <li><a href="#" class="active">Home</a></li>
-              <li><a href="#">About</a></li>
-              <li><a href="#">Services</a></li>
-              <li><a href="#">Projects</a></li>
-              <li><a href="#">Contact</a></li>
-            </ul>
-          </nav>
+    .stats {
+      display: flex;
+      gap: 36px;
+      margin-top: 44px;
+      padding-top: 28px;
+      border-top: 1px solid #ddd;
+    }
+
+    .stat-num {
+      font-size: 28px;
+      font-weight: bold;
+      color: #111;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #999;
+      margin-top: 3px;
+      letter-spacing: 0.5px;
+    }
+
+    .logo-panel {
+      background: white;
+      border: 1px solid #e8e8e8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      min-height: 340px;
+    }
+
+    .logo-panel img {
+      max-height: 300px;
+      object-fit: contain;
+      width: 100%;
+    }
+
+
+    section { padding: 72px 30px; }
+
+    .inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid #e0e0e0;
+      padding-bottom: 14px;
+      margin-bottom: 36px;
+    }
+
+    .sec-head h2 { font-size: 24px; }
+
+    .sec-head a {
+      font-size: 13px;
+      color: #777;
+    }
+    .sec-head a:hover { color: #222; }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      border: 1px solid #e8e8e8;
+      overflow: hidden;
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card-info { padding: 16px; }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #bbb;
+      margin-bottom: 7px;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .card .cat {
+      font-size: 11px;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .services { background: #f8f8f6; }
+
+    .services-note {
+      color: #666;
+      margin-bottom: 24px;
+      max-width: 560px;
+    }
+
+    details {
+      border-top: 1px solid #e0e0e0;
+    }
+
+    details:last-of-type { border-bottom: 1px solid #e0e0e0; }
+
+    summary {
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      cursor: pointer;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    .svc-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .svc-num { font-size: 12px; color: #bbb; width: 20px; }
+
+    .svc-name { font-size: 16px; font-weight: 600; }
+
+    .svc-arrow { font-size: 18px; color: #aaa; }
+    .svc-arrow::before { content: '+'; }
+    details[open] .svc-arrow::before { content: '−'; }
+
+    .svc-body {
+      font-size: 14px;
+      color: #666;
+      padding: 4px 0 18px 36px;
+      line-height: 1.65;
+    }
+
+    .about-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .about-photo img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+    }
+
+    .about-copy h2 {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .about-copy p { color: #555; }
+
+    .about-facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #e8e8e8;
+    }
+
+    .fact dt {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #bbb;
+      margin-bottom: 3px;
+    }
+
+    .fact dd { font-size: 14px; font-weight: 600; }
+
+    .contact { background: #1a1a1a; color: #ccc; }
+
+    .contact h2 { color: white; font-size: 24px; margin-bottom: 36px; }
+
+    .contact-cols {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 56px;
+    }
+
+    .contact-lbl {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #666;
+      margin-bottom: 12px;
+    }
+
+    .email-link {
+      display: block;
+      font-size: clamp(15px, 2vw, 24px);
+      font-weight: bold;
+      color: white;
+      border-bottom: 1px solid #333;
+      padding-bottom: 10px;
+      margin-bottom: 8px;
+    }
+    .email-link:hover { color: #aaa; }
+    .email-link.dim { color: #666; }
+
+    .address { font-size: 14px; line-height: 1.9; color: #666; }
+
+    .foot {
+      margin-top: 56px;
+      padding-top: 18px;
+      border-top: 1px solid #2e2e2e;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .foot-name { font-weight: bold; font-size: 15px; color: white; }
+
+    .foot-links { display: flex; gap: 18px; }
+    .foot-links a { font-size: 13px; color: #555; }
+    .foot-links a:hover { color: #aaa; }
+
+    .foot-copy {
+      width: 100%;
+      font-size: 12px;
+      color: #444;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 760px) {
+      .main-nav { display: none; }
+      .menu-btn  { display: block; }
+
+      .hero { padding: 48px 20px; }
+      .hero-wrap { grid-template-columns: 1fr; gap: 0; }
+      .logo-panel { display: none; }
+      .hero h1 { font-size: 32px; }
+      .stats { flex-wrap: wrap; gap: 20px; }
+
+      section { padding: 48px 20px; }
+
+      .card-grid { grid-template-columns: 1fr; }
+
+      .about-wrap { grid-template-columns: 1fr; }
+      .about-photo { display: none; }
+
+      .contact-cols { grid-template-columns: 1fr; gap: 32px; }
+
+      .foot { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <input type="checkbox" id="menu-toggle" />
+
+  <header>
+    <div class="topbar">
+      <a href="#" class="site-name">Arkitek JAS</a>
+      <nav class="main-nav">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#work">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <label for="menu-toggle" class="menu-btn" aria-label="Open menu">&#9776;</label>
+    </div>
+    <div class="mobile-nav">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#work">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-wrap">
+      <div>
+        <p class="hero-tag">Architecture - Est. 1991</p>
+        <h1>Buildings that endure their era.</h1>
+        <p class="tagline">Arkitek JAS is a professional architectural consultancy delivering innovative and sustainable design solutions for residential, commercial and institutional developments.</p>
+        <div class="cta-row">
+          <a href="#work"  class="btn btn-filled">View Work</a>
+          <a href="#about" class="btn btn-ghost">Our Story</a>
+        </div>
+        <div class="stats">
+          <div><div class="stat-num">38</div><div class="stat-lbl">Built projects</div></div>
+          <div><div class="stat-num">14</div><div class="stat-lbl">Countries</div></div>
+          <div><div class="stat-num">30+</div><div class="stat-lbl">Years practice</div></div>
+          <div><div class="stat-num">9</div><div class="stat-lbl">Awards</div></div>
         </div>
       </div>
-    </header>
-    <section class="box">
-      <div class="box-left">
-        <div class="box-content">
-          <h1 class="title-en">Arkitek JAS</h1>
-          <p class="subtitle">COMPANY PROFILE</p>
-          <ul class="box-list">
-            <li>Architecture</li>
-            <li>Planning</li>
-            <li>Project Management</li>
-            <li>Interior Design</li>
-          </ul>
+      <div class="logo-panel">
+        <img src="Arkitek_JAS_logo_.png" alt="Arkitek JAS logo" />
+      </div>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="inner">
+      <div class="sec-head">
+        <h2>Selected Work</h2>
+        <a href="#contact">All Projects</a>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&h=400&fit=crop&auto=format" alt="Meridian House" />
+          <div class="card-info">
+            <div class="card-meta"><span>001</span><span>2024</span></div>
+            <h3>Meridian House</h3>
+            <p class="cat">Residential & Hudson Valley, NY</p>
+          </div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=600&h=400&fit=crop&auto=format" alt="Silo Cultural Centre" />
+          <div class="card-info">
+            <div class="card-meta"><span>002</span><span>2023</span></div>
+            <h3>Silo Cultural Centre</h3>
+            <p class="cat">Cultural & Rotterdam, NL</p>
+          </div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&h=400&fit=crop&auto=format" alt="Kestrel Office Tower" />
+          <div class="card-info">
+            <div class="card-meta"><span>003</span><span>2023</span></div>
+            <h3>Kestrel Office Tower</h3>
+            <p class="cat">Commercial & Chicago, IL</p>
+          </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="box-center-img">
-        <img
-          src="https://i.postimg.cc/dtDb3G67/logo-crop.png"
-          alt="Arkitek JAS Logo"
-        />
-      </div>
-
-      <div class="box-right">
-        <div class="box-content">
-          <h2 class="title-cn">司永安建筑师務所</h2>
-          <p class="subtitle-cn">公司简介</p>
-          <ul class="box-list">
-            <li>建筑设计</li>
-            <li>规划</li>
-            <li>项目管理</li>
-            <li>室内设计</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <h2>About</h2>
-        <p>
-          Established in November 1991, Arkitek JAS is a professional
-          architectural practice with over 30 years of experience in delivering
-          quality architectural and planning solutions. Registered with both the
-          State and Federal Ministries of Finance, the firm has built a strong
-          reputation for excellence across Malaysia and Brunei. Our portfolio
-          encompasses civic, educational, healthcare, commercial, hospitality,
-          and residential developments, supported by the Principal's extensive
-          local and international experience.
-        </p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
+  <section id="services" class="services">
+    <div class="inner">
+      <div class="sec-head">
         <h2>Services</h2>
-        <div class="grid-3">
-          <div class="card">
-            <div class="icon-circle"><i class="fa-solid fa-building"></i></div>
-            <b>Architecture</b>
-          </div>
-          <div class="card">
-            <div class="icon-circle"><i class="fa-solid fa-couch"></i></div>
-            <b>Interior Design</b>
-          </div>
-          <div class="card">
-            <div class="icon-circle"><i class="fa-solid fa-map"></i></div>
-            <b>Master Planning</b>
-          </div>
+      </div>
+      <p class="services-note">Each commission receives a dedicated team and a process calibrated to its specific complexity and context.</p>
+
+      <details>
+        <summary><div class="svc-left"><span class="svc-num">01</span><span class="svc-name">Architectural Design</span></div><span class="svc-arrow"></span></summary>
+        <p class="svc-body">Full-service design from concept through construction documents, across residential, cultural, and commercial typologies.</p>
+      </details>
+      <details>
+        <summary><div class="svc-left"><span class="svc-num">02</span><span class="svc-name">Urban Master Planning</span></div><span class="svc-arrow"></span></summary>
+        <p class="svc-body">District-scale strategies that balance density, public realm, and long-term adaptability for municipalities and developers.</p>
+      </details>
+      <details>
+        <summary><div class="svc-left"><span class="svc-num">03</span><span class="svc-name">Heritage &amp; Adaptive Reuse</span></div><span class="svc-arrow"></span></summary>
+        <p class="svc-body">Interventions within historic fabric that honor existing structure while introducing contemporary program.</p>
+      </details>
+      <details>
+        <summary><div class="svc-left"><span class="svc-num">04</span><span class="svc-name">Interior Design</span></div><span class="svc-arrow"></span></summary>
+        <p class="svc-body">Material and spatial studies from schematic concept to specification, integrated with the architectural envelope.</p>
+      </details>
+      <details>
+        <summary><div class="svc-left"><span class="svc-num">05</span><span class="svc-name">Environmental Consulting</span></div><span class="svc-arrow"></span></summary>
+        <p class="svc-body">Passive systems, embodied carbon analysis, and LEED/BREEAM coordination woven into design from the earliest stages.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="inner">
+      <div class="about-wrap">
+        <div class="about-photo">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&h=900&fit=crop&auto=format" alt="Arkitek JAS studio" />
+        </div>
+        <div class="about-copy">
+          <h2>Our Story</h2>
+          <p>Established in November 1991, ARKITEK JAS is a professional architectural firm with over 30 years of experience in designing residential, commercial, institutional, and public developments.</p>
+          <p>Registered with the State Ministry of Finance and the Federal Ministry of Finance in 1992 (Registration No. T/1050 (A)/4/92), the firm has successfully completed projects across Malaysia and Brunei.</p>
+          <p>The Principal of ARKITEK JAS has worked on a wide range of projects, including Universiti Brunei Darussalam, mosques, hospitals, resorts, shopping complexes, office buildings, schools, housing developments, banks, and town planning.</p>
+          <p>Before founding ARKITEK JAS, the Principal served as the Project Architect for the B$150 million Universiti Brunei Darussalam project from 1986 to 1990, coordinating three architectural firms and a team of consultants to deliver one of Brunei's landmark developments.</p>
+          <p>Today, ARKITEK JAS continues to provide innovative, practical, and sustainable architectural solutions, helping clients turn their ideas into quality spaces.</p>
+          <dl class="about-facts">
+            <div class="fact"><dt>Location</dt><dd>Kota Kinabalu, Sabah</dd></div>
+            <div class="fact"><dt>Founded</dt><dd>Est. 1991</dd></div>
+            <div class="fact"><dt>Team</dt><dd>Licensed architects</dd></div>
+            <div class="fact"><dt>Scope</dt><dd>Residential to civic</dd></div>
+          </dl>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section">
-      <div class="container">
-        <h2>Projects</h2>
-        <div class="grid-3">
-          <div class="project-card">
-            <div class="img-box">
-              <img
-                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=500"
-              />
-            </div>
-            <div class="p-label">Residence</div>
-          </div>
-          <div class="project-card">
-            <div class="img-box">
-              <img
-                src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=500"
-              />
-            </div>
-            <div class="p-label">Office</div>
-          </div>
-          <div class="project-card">
-            <div class="img-box">
-              <img
-                src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=500"
-              />
-            </div>
-            <div class="p-label">Commercial</div>
-          </div>
+  <section id="contact" class="contact">
+    <div class="inner">
+      <h2>Contact Us</h2>
+      <div class="contact-cols">
+        <div>
+          <p class="contact-lbl">Email</p>
+          <a href="mailto:arkitekjas5796@gmail.com" class="email-link">arkitekjas5796@gmail.com</a>
+          <a href="mailto:arkitekjas2@gmail.com"    class="email-link dim">arkitekjas2@gmail.com</a>
+        </div>
+        <div>
+          <p class="contact-lbl">Office</p>
+          <p class="address">
+            Lot 30E, 2nd & 3rd Floor<br>
+            Damai Plaza 3, Jalan Damai Luyang<br>
+            88300 Kota Kinabalu<br>
+            Sabah, Malaysia
+          </p>
         </div>
       </div>
-    </section>
-
-    <section class="section" style="border: none">
-      <div class="container">
-        <h2 style="text-align: center">Contact</h2>
-        <div class="contact-flex">
-          <div class="contact-item">
-            <i class="fa-solid fa-location-dot"></i>
-            <p>
-              Lot 30E, 2nd & 3rd Floor Damai Plaza 3, Jalan Damai Luyang, 88300
-              Kota Kinabalu Sabah, Malaysia.
-            </p>
-          </div>
-
-          <div class="email-row">
-            <div class="contact-item">
-              <i class="fa-solid fa-envelope"></i>
-              <p>arkitekjas5796@gmail.com</p>
-            </div>
-            <div class="contact-item">
-              <i class="fa-solid fa-envelope"></i>
-              <p>arkitekjas2@gmail.com</p>
-            </div>
-          </div>
+      <div class="foot">
+        <span class="foot-name">Arkitek JAS</span>
+        <div class="foot-links">
+          <a href="#">Instagram</a>
+          <a href="#">LinkedIn</a>
         </div>
+        <p class="foot-copy"> @ 2026 Arkitek JAS. All Rights Reserved. All photographs, drawings, and content are protected by copyright.</p>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <footer>
-      <p>
-        © 2026 Arkitek JAS. All Rights Reserved. All photographs, drawings, and
-        content are protected by copyright.
-      </p>
-    </footer>
-  </body>
+</body>
 </html>
