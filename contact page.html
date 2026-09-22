@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact - Arkitek JAS</title>
+
+    <style>
+
+       {
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+      }
+
+      body {
+          background-color: #121212;
+          color: white;
+          font-family: Arial, sans-serif;
+          padding: 60px 20px;
+      }
+
+      .container {
+          max-width: 700px;
+          margin: auto;
+      }
+
+      h1 {
+          text-align: center;
+          font-size: 40px;
+          font-weight: normal;
+          letter-spacing: 8px;
+          margin-bottom: 35px;
+      }
+
+      .contact-info {
+          text-align: center;
+          border-bottom: 1px solid #444;
+          padding-bottom: 35px;
+          margin-bottom: 35px;
+      }
+
+      .location {
+          color: #c5a880;
+          font-size: 18px;
+          margin-bottom: 15px;
+      }
+
+      .address {
+          color: #cccccc;
+          font-size: 15px;
+          line-height: 1.7;
+          margin-bottom: 20px;
+      }
+
+      .emails a {
+          color: white;
+          text-decoration: none;
+          font-size: 14px;
+      }
+
+      .emails a:hover {
+          color: #c5a880;
+      }
+
+      .divider {
+          color: #666;
+          margin: 0 10px;
+      }
+
+      .form-group {
+          margin-bottom: 20px;
+      }
+
+      label {
+          display: block;
+          margin-bottom: 8px;
+          font-size: 15px;
+      }
+
+      .required {
+          color: red;
+      }
+
+      input,
+      textarea {
+          width: 100%;
+          padding: 14px;
+          background-color: #1c1c1c;
+          border: 1px solid #555;
+          color: white;
+          font-size: 15px;
+      }
+
+      input:focus,
+      textarea:focus {
+          outline: none;
+          border-color: #c5a880;
+      }
+
+      textarea {
+          height: 150px;
+          resize: vertical;
+      }
+
+      button {
+          background-color: #c5a880;
+          color: #121212;
+          border: none;
+          padding: 14px 30px;
+          font-size: 14px;
+          font-weight: bold;
+          cursor: pointer;
+      }
+
+      button:hover {
+          background-color: #d6bc97;
+      }
+
+      @media (max-width: 600px) {
+
+          body {
+              padding: 40px 15px;
+          }
+
+          h1 {
+              font-size: 30px;
+              letter-spacing: 5px;
+          }
+
+          .emails a {
+              display: block;
+              margin: 8px 0;
+          }
+
+          .divider {
+              display: none;
+          }
+
+          button {
+              width: 100%;
+          }
+
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>CONTACT</h1>
+
+      <div class="contact-info">
+        <div class="location">📍 Locate Us</div>
+
+        <div class="address">
+          Lot 30E, 2nd & 3rd Floor, Damai Plaza 3, Jalan Damai Luyang, 88300
+          Kota Kinabalu, Sabah, Malaysia.
+        </div>
+
+        <div class="emails">
+          <a href="mailto:arkitekjas5796@gmail.com">
+            arkitekjas5796@gmail.com
+          </a>
+
+          <span class="divider">|</span>
+
+          <a href="mailto:arkitekjas2@gmail.com"> arkitekjas2@gmail.com </a>
+        </div>
+      </div>
+
+      <form>
+        <div class="form-group">
+          <label for="name"> Name <span class="required">*</span> </label>
+
+          <input type="text" id="name" name="name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="email">
+            Email Address <span class="required">*</span>
+          </label>
+
+          <input type="email" id="email" name="email" required />
+        </div>
+
+        <div class="form-group">
+          <label for="subject"> Subject <span class="required">*</span> </label>
+
+          <input type="text" id="subject" name="subject" required />
+        </div>
+
+        <div class="form-group">
+          <label for="message">
+            Your Message <span class="required">*</span>
+          </label>
+
+          <textarea id="message" name="message" required></textarea>
+        </div>
+
+        <button type="submit">SUBMIT</button>
+      </form>
+    </div>
+  </body>
+</html>
