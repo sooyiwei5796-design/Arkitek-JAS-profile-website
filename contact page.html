@@ -3,202 +3,453 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Contact - Arkitek JAS</title>
+    <title>Arkitek JAS — Architectural Consultancy</title>
+    <link rel="icon" type="image/png" href="logo.png" />
+
+    <!-- Typography Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
     <style>
+      :root {
+        --bg-main: #f8f8f6;
+        --bg-white: #ffffff;
+        --bg-dark: #323438;
+        --text-dark: #111111;
+        --text-muted: #52525b;
+        --text-sub: #71717a;
+        --border-light: #e4e4e7;
+        --border-mid: #d4d4d8;
+        --accent-gold: #c5a059;
+        --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+        --font-heading: "Space Grotesk", sans-serif;
+        --font-mono:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
 
-       {
-          box-sizing: border-box;
-          margin: 0;
-          padding: 0;
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
       }
 
       body {
-          background-color: #121212;
-          color: white;
-          font-family: Arial, sans-serif;
-          padding: 60px 20px;
+        font-family: var(--font-sans);
+        background-color: var(--bg-main);
+        color: var(--text-dark);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
       }
 
       .container {
-          max-width: 700px;
-          margin: auto;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
       }
 
-      h1 {
-          text-align: center;
-          font-size: 40px;
-          font-weight: normal;
-          letter-spacing: 8px;
-          margin-bottom: 35px;
+      /* ==================== Navigation Bar ==================== */
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background-color: rgba(50, 52, 56, 0.96);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid rgba(82, 82, 91, 0.5);
+        color: #ffffff;
       }
 
-      .contact-info {
-          text-align: center;
-          border-bottom: 1px solid #444;
-          padding-bottom: 35px;
-          margin-bottom: 35px;
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
       }
 
-      .location {
-          color: #c5a880;
-          font-size: 18px;
-          margin-bottom: 15px;
+      .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        text-decoration: none;
       }
 
-      .address {
-          color: #cccccc;
-          font-size: 15px;
-          line-height: 1.7;
-          margin-bottom: 20px;
+      .brand-logo {
+        width: 52px;
+        height: 38px;
+        background-color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2px 6px;
+        border: 1px solid #71717a;
+        border-radius: 2px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.2s ease,
+          border-color 0.2s ease;
       }
 
-      .emails a {
-          color: white;
-          text-decoration: none;
-          font-size: 14px;
+      .nav-brand:hover .brand-logo {
+        transform: scale(1.05);
+        border-color: #fbbf24;
       }
 
-      .emails a:hover {
-          color: #c5a880;
+      .brand-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
       }
 
-      .divider {
-          color: #666;
-          margin: 0 10px;
+      .brand-text {
+        display: flex;
+        flex-direction: column;
       }
 
-      .form-group {
-          margin-bottom: 20px;
+      .brand-name {
+        font-family: var(--font-heading);
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: #ffffff;
+        line-height: 1;
       }
 
-      label {
-          display: block;
-          margin-bottom: 8px;
-          font-size: 15px;
+      .brand-tagline {
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--accent-gold);
+        font-weight: 600;
+        margin-top: 4px;
       }
 
-      .required {
-          color: red;
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
       }
 
-      input,
-      textarea {
-          width: 100%;
-          padding: 14px;
-          background-color: #1c1c1c;
-          border: 1px solid #555;
-          color: white;
-          font-size: 15px;
+      .nav-link {
+        font-size: 13.5px;
+        font-weight: 500;
+        color: #e4e4e7;
+        text-decoration: none;
+        transition: color 0.2s ease;
       }
 
-      input:focus,
-      textarea:focus {
-          outline: none;
-          border-color: #c5a880;
+      .nav-link:hover {
+        color: #fbbf24;
       }
 
-      textarea {
-          height: 150px;
-          resize: vertical;
+      /* ==================== Hero Section ==================== */
+      .hero-section {
+        padding: 64px 0 80px;
+        border-bottom: 1px solid var(--border-light);
+        background-color: var(--bg-main);
       }
 
-      button {
-          background-color: #c5a880;
-          color: #121212;
-          border: none;
-          padding: 14px 30px;
-          font-size: 14px;
-          font-weight: bold;
-          cursor: pointer;
+      .hero-header {
+        max-width: 840px;
       }
 
-      button:hover {
-          background-color: #d6bc97;
+      .hero-title {
+        font-family: var(--font-heading);
+        font-size: clamp(36px, 5vw, 56px);
+        font-weight: 800;
+        line-height: 1.1;
+        color: var(--text-dark);
+        letter-spacing: -0.02em;
+        margin-bottom: 24px;
       }
 
-      @media (max-width: 600px) {
+      .text-italic-dim {
+        color: #71717a;
+        font-weight: 400;
+        font-style: italic;
+      }
 
-          body {
-              padding: 40px 15px;
-          }
+      .hero-subtitle {
+        font-size: 17px;
+        line-height: 1.65;
+        color: #4a4a4a;
+        font-weight: 300;
+        margin-bottom: 28px;
+        max-width: 780px;
+      }
 
-          h1 {
-              font-size: 30px;
-              letter-spacing: 5px;
-          }
+      /* Ministry of Finance Registration Highlight Box */
+      .hero-reg-box {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background-color: var(--bg-white);
+        border: 1px solid var(--border-light);
+        padding: 14px 18px;
+        font-size: 13px;
+        color: #52525b;
+        margin-bottom: 36px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      }
 
-          .emails a {
-              display: block;
-              margin: 8px 0;
-          }
+      .hero-reg-box strong {
+        display: block;
+        color: var(--text-dark);
+        font-size: 13.5px;
+        font-weight: 600;
+      }
 
-          .divider {
-              display: none;
-          }
+      .hero-reg-box code {
+        font-family: var(--font-mono);
+        font-weight: 700;
+        color: var(--text-dark);
+      }
 
-          button {
-              width: 100%;
-          }
+      .hero-reg-box .reg-icon {
+        background-color: #f4f4f5;
+        color: #27272a;
+        padding: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
 
+      /* ==================== Professional Credentials Bar ==================== */
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        padding-top: 32px;
+        border-top: 1px solid var(--border-mid);
+      }
+
+      .stat-card {
+        padding: 16px;
+        background-color: var(--bg-white);
+        border: 1px solid var(--border-light);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .stat-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .stat-num {
+        font-family: var(--font-heading);
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--text-dark);
+        letter-spacing: -0.01em;
+      }
+
+      .stat-icon {
+        width: 18px;
+        height: 18px;
+        color: #a1a1aa;
+      }
+
+      .stat-label {
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-muted);
+      }
+
+      .stat-sub {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: var(--text-sub);
+      }
+
+      /* ==================== Responsive Styles ==================== */
+      @media (max-width: 900px) {
+        .hero-stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .hero-stats {
+          grid-template-columns: 1fr;
+        }
       }
     </style>
   </head>
-
   <body>
-    <div class="container">
-      <h1>CONTACT</h1>
+    <!-- Navigation Bar -->
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="#hero" class="nav-brand">
+          <div class="brand-logo">
+            <!-- 3D Isometric Logo -->
+            <img src="logo.png" alt="Arkitek JAS Official Logo" />
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">ARKITEK JAS</span>
+            <span class="brand-tagline">CONSULTANCY &amp; DESIGN</span>
+          </div>
+        </a>
 
-      <div class="contact-info">
-        <div class="location">📍 Locate Us</div>
+        <nav class="nav-links">
+          <a href="#about" class="nav-link">About Firm</a>
+          <a href="#team" class="nav-link">Design Team</a>
+          <a href="#services" class="nav-link">Services</a>
+          <a href="#work" class="nav-link">Projects</a>
+          <a href="#blueprints" class="nav-link">CAD Specs</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+      </div>
+    </header>
 
-        <div class="address">
-          Lot 30E, 2nd & 3rd Floor, Damai Plaza 3, Jalan Damai Luyang, 88300
-          Kota Kinabalu, Sabah, Malaysia.
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-content">
+        <!-- Headline & Introduction -->
+        <div class="hero-header">
+          <h1 class="hero-title">
+            Buildings that <br />
+            <span class="text-italic-dim">endure</span> their era.
+          </h1>
+
+          <p class="hero-subtitle">
+            Arkitek JAS is a professional architectural consultancy delivering
+            innovative, climate-responsive and sustainable design solutions for
+            residential, commercial, institutional, and urban developments
+            across Malaysia.
+          </p>
+
+          <!-- Ministry of Finance Registration Highlight Box -->
+          <div class="hero-reg-box">
+            <div class="reg-icon">
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"
+                />
+                <polyline points="14 2 14 8 20 8" />
+              </svg>
+            </div>
+            <div>
+              <strong>Registered Architectural Consultancy</strong>
+              <span
+                >State &amp; Federal Ministry of Finance Registration No.
+                <code>T/1050 (A)/4/92</code></span
+              >
+            </div>
+          </div>
         </div>
 
-        <div class="emails">
-          <a href="mailto:arkitekjas5796@gmail.com">
-            arkitekjas5796@gmail.com
-          </a>
+        <!-- Professional Credentials Bar -->
+        <div class="hero-stats">
+          <!-- 1. PAM Membership -->
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-num">PAM</span>
+              <svg
+                class="stat-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76z"
+                />
+                <polyline points="9 12 11 14 15 10" />
+              </svg>
+            </div>
+            <div class="stat-label">PAM Membership</div>
+            <div class="stat-sub">Pertubuhan Akitek Malaysia</div>
+          </div>
 
-          <span class="divider">|</span>
+          <!-- 2. LAM Membership -->
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-num">LAM</span>
+              <svg
+                class="stat-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <polyline points="9 12 11 14 15 10" />
+              </svg>
+            </div>
+            <div class="stat-label">LAM Membership</div>
+            <div class="stat-sub">Lembaga Arkitek Malaysia</div>
+          </div>
 
-          <a href="mailto:arkitekjas2@gmail.com"> arkitekjas2@gmail.com </a>
+          <!-- 3. MGBC Membership -->
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-num">MGBC</span>
+              <svg
+                class="stat-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"
+                />
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+              </svg>
+            </div>
+            <div class="stat-label">MGBC Membership</div>
+            <div class="stat-sub">Malaysia Green Building Council</div>
+          </div>
+
+          <!-- 4. IPDM Membership -->
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-num">IPDM</span>
+              <svg
+                class="stat-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76z"
+                />
+                <polyline points="9 12 11 14 15 10" />
+              </svg>
+            </div>
+            <div class="stat-label">IPDM Membership</div>
+            <div class="stat-sub">Institut Perekabentuk Dalaman Malaysia</div>
+          </div>
         </div>
       </div>
-
-      <form>
-        <div class="form-group">
-          <label for="name"> Name <span class="required">*</span> </label>
-
-          <input type="text" id="name" name="name" required />
-        </div>
-
-        <div class="form-group">
-          <label for="email">
-            Email Address <span class="required">*</span>
-          </label>
-
-          <input type="email" id="email" name="email" required />
-        </div>
-
-        <div class="form-group">
-          <label for="subject"> Subject <span class="required">*</span> </label>
-
-          <input type="text" id="subject" name="subject" required />
-        </div>
-
-        <div class="form-group">
-          <label for="message">
-            Your Message <span class="required">*</span>
-          </label>
-
-          <textarea id="message" name="message" required></textarea>
-        </div>
-
-        <button type="submit">SUBMIT</button>
-      </form>
-    </div>
+    </section>
   </body>
 </html>
