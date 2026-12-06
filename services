@@ -1,1 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Services — Arkitek JAS</title>
 
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f8f8f6;
+        color: #171717;
+        line-height: 1.6;
+      }
+
+      .services {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 60px 5%;
+      }
+
+      .services-header {
+        border-bottom: 1px solid #d4d4d8;
+        padding-bottom: 20px;
+        margin-bottom: 30px;
+      }
+
+      .services-header h1 {
+        font-family: Georgia, serif;
+        font-size: 36px;
+        margin-bottom: 10px;
+      }
+
+      .services-header p {
+        color: #666666;
+        font-size: 16px;
+        max-width: 650px;
+      }
+
+      .service-list {
+        background-color: #ffffff;
+        border-top: 1px solid #d4d4d8;
+        border-bottom: 1px solid #d4d4d8;
+      }
+
+      details {
+        border-bottom: 1px solid #e4e4e7;
+      }
+
+      details:last-child {
+        border-bottom: none;
+      }
+
+      summary {
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px;
+        cursor: pointer;
+      }
+
+      summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .service-title {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-size: 18px;
+        font-weight: bold;
+      }
+
+      .service-num {
+        font-family: monospace;
+        font-size: 13px;
+        color: #888888;
+      }
+
+      .toggle::before {
+        content: "+";
+        font-size: 20px;
+        color: #555555;
+      }
+
+      details[open] .toggle::before {
+        content: "−";
+      }
+
+      .service-body {
+        padding: 0 20px 24px 52px;
+        color: #555555;
+        font-size: 15px;
+      }
+
+      .service-body ul {
+        margin-top: 12px;
+        padding-left: 18px;
+        font-size: 14px;
+        color: #333333;
+      }
+
+      .service-body li {
+        margin-bottom: 5px;
+      }
+
+      @media screen and (max-width: 768px) {
+        .services-header h1 {
+          font-size: 28px;
+        }
+
+        .service-body {
+          padding: 0 20px 20px 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <section class="services">
+      <div class="services-header">
+        <h1>Services</h1>
+        <p>
+          Comprehensive architectural consultancy tailored to each project's
+          site context, climate, and regulatory requirements.
+        </p>
+      </div>
+
+      <div class="service-list">
+        <details open>
+          <summary>
+            <div class="service-title">
+              <span class="service-num">01</span>
+              <span>Architectural Design</span>
+            </div>
+            <span class="toggle"></span>
+          </summary>
+          <div class="service-body">
+            <p>
+              Full-service design from schematic concept and 3D spatial modeling
+              through authority submissions, construction documentation, and
+              site supervision.
+            </p>
+            <ul>
+              <li>Conceptual &amp; Spatial Feasibility Studies</li>
+              <li>High-Precision 3D BIM &amp; Renderings</li>
+              <li>Authority Building Plan Submissions (DBKK / Federal)</li>
+              <li>Detailed Construction Drawings &amp; Specifications</li>
+              <li>Contract Administration &amp; On-Site Inspection</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <div class="service-title">
+              <span class="service-num">02</span>
+              <span>Planning</span>
+            </div>
+            <span class="toggle"></span>
+          </summary>
+          <div class="service-body">
+            <p>
+              District and township master planning strategies that balance land
+              use, density, circulation, public realm, and long-term
+              adaptability.
+            </p>
+            <ul>
+              <li>Township &amp; Mixed-Use Land Use Planning</li>
+              <li>Traffic, Access &amp; Pedestrian Circulation Studies</li>
+              <li>Zoning, Density &amp; FAR Strategy Frameworks</li>
+              <li>Public Realm &amp; Urban Streetscape Guidelines</li>
+              <li>Development Phasing &amp; Infrastructure Coordination</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <div class="service-title">
+              <span class="service-num">03</span>
+              <span>Project Management</span>
+            </div>
+            <span class="toggle"></span>
+          </summary>
+          <div class="service-body">
+            <p>
+              Rigorous project delivery oversight, scheduling, budget control,
+              consultant coordination, and quality assurance from inception to
+              handover.
+            </p>
+            <ul>
+              <li>Contract Administration &amp; Site Supervision</li>
+              <li>Project Scheduling &amp; Milestone Tracking</li>
+              <li>Cost Control &amp; Value Engineering Coordination</li>
+              <li>Interdisciplinary Consultant Management</li>
+              <li>Quality Assurance &amp; Handover Commissioning</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <div class="service-title">
+              <span class="service-num">04</span>
+              <span>Interior Design</span>
+            </div>
+            <span class="toggle"></span>
+          </summary>
+          <div class="service-body">
+            <p>
+              Material, lighting, and spatial interior studies integrated
+              seamlessly with the architectural envelope from concept to
+              specification.
+            </p>
+            <ul>
+              <li>Interior Layouts &amp; Millwork Detailing</li>
+              <li>Custom Lighting &amp; Acoustic Engineering</li>
+              <li>Material Finishes &amp; FF&amp;E Specifications</li>
+              <li>Custom Furniture Design &amp; Prototyping</li>
+              <li>3D Photorealistic Interior Visualizations</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+  </body>
+</html>
