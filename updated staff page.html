@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Staff | Arkitek JAS — Consultancy & Design</title>
+
+    <style>
+      html,
+      body,
+      header,
+      main,
+      section,
+      nav,
+      div,
+      h1,
+      h2,
+      h3,
+      p,
+      a,
+      input,
+      label {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #ffffff;
+        color: #171717;
+        line-height: 1.6;
+      }
+
+      /* Navigation Bar */
+      header {
+        background-color: #171717;
+        color: #ffffff;
+        padding: 20px 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 200;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .logo svg {
+        width: 75px;
+        height: 60px;
+        flex-shrink: 0;
+        background-color: #ffffff;
+        padding: 4px;
+      }
+
+      .logo-text h2 {
+        font-size: 22px;
+        letter-spacing: 1px;
+      }
+
+      .logo-text p {
+        color: #c5a880;
+        font-size: 12px;
+        letter-spacing: 3px;
+        margin-top: 5px;
+      }
+
+      /* Pure CSS Menu Toggle */
+      #menu-toggle {
+        display: none;
+      }
+
+      .menu-btn {
+        font-size: 28px;
+        cursor: pointer;
+        color: #ffffff;
+        padding: 5px 10px;
+        user-select: none;
+        transition: color 0.2s ease;
+      }
+
+      .menu-btn:hover {
+        color: #c5a880;
+      }
+
+      .nav-drawer {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 5%;
+        background-color: #171717;
+        border-top: 1px solid #333333;
+        min-width: 220px;
+        padding: 15px 0;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        z-index: 210;
+      }
+
+      #menu-toggle:checked ~ .nav-drawer {
+        display: block;
+      }
+
+      .nav-drawer a {
+        display: block;
+        color: #ffffff;
+        text-decoration: none;
+        padding: 12px 25px;
+        font-size: 14px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        transition:
+          background-color 0.2s ease,
+          color 0.2s ease;
+      }
+
+      .nav-drawer a:hover,
+      .nav-drawer a.active-link {
+        background-color: #262626;
+        color: #c5a880;
+      }
+
+      /* Page Header Banner */
+      .page-header {
+        padding: 75px 8% 45px;
+        border-bottom: 1px solid #eaeaea;
+      }
+
+      .eyebrow {
+        font-size: 12px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #9e7f56;
+        font-weight: bold;
+        margin-bottom: 14px;
+      }
+
+      .page-header h1 {
+        font-family: Georgia, serif;
+        font-size: 48px;
+        line-height: 1.15;
+        max-width: 720px;
+        margin-bottom: 20px;
+        color: #171717;
+      }
+
+      .page-header h1 span {
+        font-style: italic;
+        font-weight: normal;
+      }
+
+      .page-header p {
+        color: #666666;
+        font-size: 16px;
+        line-height: 1.8;
+        max-width: 680px;
+      }
+
+      /* Staff Grid */
+      .staff-section {
+        padding: 55px 8% 90px;
+      }
+
+      .staff-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 32px;
+      }
+
+      .staff-card {
+        border: 1px solid #e6e6e6;
+        background-color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease,
+          border-color 0.25s ease;
+      }
+
+      .staff-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+        border-color: #c5a880;
+      }
+
+      .staff-portrait {
+        background-color: #171717;
+        color: #ffffff;
+        padding: 16px 24px;
+        border-bottom: 3px solid #c5a880;
+        display: flex;
+        align-items: center;
+      }
+
+      .staff-dept {
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #c5a880;
+      }
+
+      .staff-body {
+        padding: 26px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .staff-name {
+        font-family: Georgia, serif;
+        font-size: 22px;
+        color: #171717;
+        margin-bottom: 4px;
+      }
+
+      .staff-role {
+        font-size: 13px;
+        color: #9e7f56;
+        font-weight: bold;
+        margin-bottom: 16px;
+      }
+
+      .staff-bio {
+        font-size: 14px;
+        color: #555555;
+        line-height: 1.7;
+        margin-bottom: 22px;
+        flex-grow: 1;
+      }
+
+      .staff-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 26px 24px;
+        border-top: 1px solid #eeeeee;
+        font-size: 12px;
+        color: #666666;
+      }
+
+      .profile-link {
+        color: #171717;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding-bottom: 3px;
+        border-bottom: 1px solid #c5a880;
+        transition: color 0.2s ease;
+      }
+
+      .profile-link:hover {
+        color: #9e7f56;
+      }
+
+      /* Pure CSS :target Profile Drawer/Modal */
+      .profile-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.72);
+        z-index: 500;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .profile-modal:target {
+        display: flex;
+      }
+
+      .profile-box {
+        background-color: #ffffff;
+        color: #171717;
+        max-width: 560px;
+        width: 100%;
+        border-top: 4px solid #c5a880;
+        padding: 32px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        position: relative;
+      }
+
+      .profile-close {
+        position: absolute;
+        top: 16px;
+        right: 22px;
+        text-decoration: none;
+        font-size: 28px;
+        line-height: 1;
+        color: #555555;
+      }
+
+      .profile-close:hover {
+        color: #171717;
+      }
+
+      .profile-dept {
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #9e7f56;
+        font-weight: bold;
+        margin-bottom: 8px;
+      }
+
+      .profile-title {
+        font-family: Georgia, serif;
+        font-size: 28px;
+        margin-bottom: 4px;
+      }
+
+      .profile-sub {
+        font-size: 14px;
+        color: #666666;
+        margin-bottom: 20px;
+      }
+
+      .profile-desc {
+        font-size: 15px;
+        color: #444444;
+        line-height: 1.75;
+        margin-bottom: 24px;
+      }
+
+      .profile-specs {
+        background-color: #f9f8f6;
+        border: 1px solid #eceae4;
+        padding: 18px 20px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        font-size: 13px;
+      }
+
+      .profile-specs strong {
+        display: block;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #888888;
+        margin-bottom: 3px;
+      }
+
+      /* Footer */
+      footer {
+        background-color: #171717;
+        color: #aaaaaa;
+        padding: 36px 8%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        font-size: 13px;
+      }
+
+      footer strong {
+        color: #ffffff;
+      }
+
+      /* Mobile Responsive */
+      @media screen and (max-width: 768px) {
+        header {
+          padding: 15px 5%;
+        }
+
+        .logo svg {
+          width: 60px;
+          height: 48px;
+        }
+
+        .logo-text h2 {
+          font-size: 17px;
+        }
+
+        .logo-text p {
+          font-size: 9px;
+          letter-spacing: 2px;
+        }
+
+        .nav-drawer {
+          right: 0;
+          width: 100%;
+        }
+
+        .page-header {
+          padding: 55px 7% 35px;
+        }
+
+        .page-header h1 {
+          font-size: 36px;
+        }
+
+        .staff-section {
+          padding: 40px 7% 70px;
+        }
+
+        .staff-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .profile-specs {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Navigation Bar -->
+    <header>
+      <a href="index.html" class="logo">
+        <svg
+          viewBox="0 0 140 105"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-label="Arkitek JAS Logo"
+        >
+          <polygon
+            points="12,36 74,14 130,36 123,39 74,20 19,39"
+            fill="#CFC0B8"
+          />
+          <polygon points="12,36 19,39 19,56 12,53" fill="#8E7E76" />
+          <polygon points="19,39 74,20 74,36 19,56" fill="#6E5F58" />
+          <polygon points="74,20 123,39 123,56 74,36" fill="#8C7B73" />
+          <polygon points="123,39 130,36 130,53 123,56" fill="#5C4E48" />
+
+          <polygon points="21,45 68,28 73,30 26,47" fill="#D6C7BF" />
+          <polygon points="21,45 26,47 26,62 21,60" fill="#8E7E76" />
+          <polygon points="26,47 73,30 73,45 26,62" fill="#A6958D" />
+
+          <polygon points="30,60 74,43 118,60 74,78" fill="#DED0C8" />
+          <polygon points="46,60 74,49 102,60 74,71" fill="#ffffff" />
+          <polygon points="46,60 74,49 74,54 52,62" fill="#7D6E67" />
+          <polygon points="74,49 102,60 96,62 74,54" fill="#9A8981" />
+          <polygon points="30,60 74,78 74,88 30,70" fill="#8E7E76" />
+          <polygon points="74,78 118,60 118,70 74,88" fill="#B2A29A" />
+        </svg>
+
+        <div class="logo-text">
+          <h2>ARKITEK JAS</h2>
+          <p>CONSULTANCY &amp; DESIGN</p>
+        </div>
+      </a>
+
+      <input type="checkbox" id="menu-toggle" />
+      <label for="menu-toggle" class="menu-btn" aria-label="Toggle Menu"
+        >&#9776;</label
+      >
+
+      <nav class="nav-drawer">
+        <a href="index.html#home">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="staff.html" class="active-link">Staff</a>
+        <a href="principal.html">Principal Architect</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="eyebrow">Practice &amp; People</div>
+      <h1>Leadership &amp; <span>consultancy team.</span></h1>
+      <p>
+        Our architects, technical team, and administration support collaborate
+        across every phase of development at Arkitek JAS in Kota Kinabalu,
+        Sabah.
+      </p>
+    </section>
+
+    <!-- Staff Grid -->
+    <main class="staff-section">
+      <div class="staff-grid">
+        <!-- Principal Architect -->
+        <article class="staff-card">
+          <div class="staff-portrait">
+            <span class="staff-dept">Principal Leadership</span>
+          </div>
+          <div class="staff-body">
+            <h2 class="staff-name">Ar. Soo Joow Aon</h2>
+            <p class="staff-role">
+              Principal Architect &bull; B.A. (Arch) Hons, B.Arch. Hons
+              (University of Liverpool), APAM, RIBA, MIID
+            </p>
+            <p class="staff-bio">
+              Leads architectural consultancy, statutory submissions, and
+              multi-sector developments across Sabah and Malaysia.
+            </p>
+          </div>
+          <div class="staff-footer">
+            <span>Principal</span>
+            <a href="principal.html" class="profile-link">Full Profile</a>
+          </div>
+        </article>
+
+        <!-- Associate Architect: Junaidi Johari -->
+        <article class="staff-card">
+          <div class="staff-portrait">
+            <span class="staff-dept">Leadership &amp; Design</span>
+          </div>
+          <div class="staff-body">
+            <h2 class="staff-name">Junaidi Johari</h2>
+            <p class="staff-role">
+              Associate Architect &bull; Bachelor of Architecture
+            </p>
+            <p class="staff-bio">
+              Supports the Principal in design direction, project delivery,
+              consultant coordination, and technical execution across
+              residential, commercial, and institutional projects.
+            </p>
+          </div>
+          <div class="staff-footer">
+            <span>Associate</span>
+            <a href="#staff-junaidi" class="profile-link">View Profile</a>
+          </div>
+        </article>
+
+        <!-- Assistant Architect: Muhammad Abdussalam Bin Khalib -->
+        <article class="staff-card">
+          <div class="staff-portrait">
+            <span class="staff-dept">Design &amp; Technical</span>
+          </div>
+          <div class="staff-body">
+            <h2 class="staff-name">Muhammad Abdussalam Bin Khalib</h2>
+            <p class="staff-role">
+              Assistant Architect &bull; Bachelor of Science in Architecture
+              Studies
+            </p>
+            <p class="staff-bio">
+              Assists with architectural drawings, authority submission
+              preparation, technical detailing, and coordination across ongoing
+              developments.
+            </p>
+          </div>
+          <div class="staff-footer">
+            <span>Assistant Architect</span>
+            <a href="#staff-assistant" class="profile-link">View Profile</a>
+          </div>
+        </article>
+
+        <!-- Draughting Technician: Cindy Bill M.Junius -->
+        <article class="staff-card">
+          <div class="staff-portrait">
+            <span class="staff-dept">Technical &amp; Drafting</span>
+          </div>
+          <div class="staff-body">
+            <h2 class="staff-name">Cindy Bill M.Junius</h2>
+            <p class="staff-role">Draughting Technician</p>
+            <p class="staff-bio">
+              Prepares accurate CAD drawings, construction details, plan
+              revisions, and drawing sheets for submission and tender
+              documentation.
+            </p>
+          </div>
+          <div class="staff-footer">
+            <span>Draughting Technician</span>
+            <a href="#staff-cindy" class="profile-link">View Profile</a>
+          </div>
+        </article>
+
+        <!-- Team Member: Louisa - Amanda Soo Li Mei -->
+        <article class="staff-card">
+          <div class="staff-portrait">
+            <span class="staff-dept">Administration</span>
+          </div>
+          <div class="staff-body">
+            <h2 class="staff-name">Louisa - Amanda Soo Li Mei</h2>
+            <p class="staff-role">
+              Personal Assistant / Administration Assistant &bull; Bachelor of
+              Arts in Business Administration
+            </p>
+            <p class="staff-bio">
+              Manages executive scheduling, office administration, client
+              correspondence, and project records across Arkitek JAS.
+            </p>
+          </div>
+          <div class="staff-footer">
+            <span>Administration</span>
+            <a href="#staff-louisa" class="profile-link">View Profile</a>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <!-- Pure CSS :target Profile Views -->
+    <div id="staff-junaidi" class="profile-modal">
+      <div class="profile-box">
+        <a href="#" class="profile-close" aria-label="Close profile">&times;</a>
+        <div class="profile-dept">Leadership &amp; Design</div>
+        <h2 class="profile-title">Junaidi Johari</h2>
+        <p class="profile-sub">
+          Associate Architect &bull; Bachelor of Architecture (B.Arch.)
+        </p>
+        <p class="profile-desc">
+          Works alongside Principal Architect Ar. Soo Joow Aon to lead studio
+          design development, coordinate multi-disciplinary engineering teams,
+          and guide projects from initial feasibility through site completion.
+        </p>
+        <div class="profile-specs">
+          <div><strong>Position</strong>Associate Architect</div>
+          <div>
+            <strong>Qualification</strong>Bachelor of Architecture (B.Arch.)
+          </div>
+          <div>
+            <strong>Focus Areas</strong>Design Leadership &amp; Project Delivery
+          </div>
+          <div>
+            <strong>Stage Involvement</strong>Feasibility to Site Handover
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="staff-assistant" class="profile-modal">
+      <div class="profile-box">
+        <a href="#" class="profile-close" aria-label="Close profile">&times;</a>
+        <div class="profile-dept">Design &amp; Technical</div>
+        <h2 class="profile-title">Muhammad Abdussalam Bin Khalib</h2>
+        <p class="profile-sub">
+          Assistant Architect &bull; Bachelor of Science in Architecture Studies
+        </p>
+        <p class="profile-desc">
+          Supports architectural design production, technical detailing,
+          submission drawing packages, and project coordination across
+          residential, commercial, and institutional works.
+        </p>
+        <div class="profile-specs">
+          <div><strong>Position</strong>Assistant Architect</div>
+          <div>
+            <strong>Qualification</strong>Bachelor of Science in Architecture
+            Studies
+          </div>
+          <div>
+            <strong>Focus Areas</strong>Drawings, Detailing &amp; Submissions
+          </div>
+          <div><strong>Stage Involvement</strong>Design to Documentation</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="staff-cindy" class="profile-modal">
+      <div class="profile-box">
+        <a href="#" class="profile-close" aria-label="Close profile">&times;</a>
+        <div class="profile-dept">Technical &amp; Drafting</div>
+        <h2 class="profile-title">Cindy Bill M.Junius</h2>
+        <p class="profile-sub">Draughting Technician &bull; Arkitek JAS</p>
+        <p class="profile-desc">
+          Produces precise architectural working drawings, layout revisions,
+          detail sheets, and drawing sets supporting authority submissions and
+          site construction.
+        </p>
+        <div class="profile-specs">
+          <div><strong>Position</strong>Draughting Technician</div>
+          <div><strong>Division</strong>Technical &amp; Drafting</div>
+          <div>
+            <strong>Focus Areas</strong>CAD Drawings &amp; Technical Detailing
+          </div>
+          <div>
+            <strong>Stage Involvement</strong>Submission to Construction
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="staff-louisa" class="profile-modal">
+      <div class="profile-box">
+        <a href="#" class="profile-close" aria-label="Close profile">&times;</a>
+        <div class="profile-dept">Administration</div>
+        <h2 class="profile-title">Louisa - Amanda Soo Li Mei</h2>
+        <p class="profile-sub">
+          Personal Assistant / Administration Assistant &bull; Bachelor of Arts
+          in Business Administration
+        </p>
+        <p class="profile-desc">
+          Handles executive support, office operations, client liaison, and
+          administrative coordination at the Damai Plaza, Kota Kinabalu studio.
+        </p>
+        <div class="profile-specs">
+          <div>
+            <strong>Position</strong>Personal Assistant / Administration
+            Assistant
+          </div>
+          <div>
+            <strong>Qualification</strong>Bachelor of Arts in Business
+            Administration
+          </div>
+          <div>
+            <strong>Focus Areas</strong>Scheduling, Correspondence &amp; Records
+          </div>
+          <div><strong>Location</strong>Damai Plaza, Kota Kinabalu</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div>&copy; 2026 <strong>ARKITEK JAS</strong>. All rights reserved.</div>
+      <div>Damai Plaza, Kota Kinabalu, Sabah</div>
+    </footer>
+  </body>
+</html>
