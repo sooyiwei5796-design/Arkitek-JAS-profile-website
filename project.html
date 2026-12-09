@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects | Arkitek JAS — Consultancy & Design</title>
+
+    <style>
+      html,
+      body,
+      header,
+      main,
+      section,
+      nav,
+      footer,
+      article,
+      div,
+      h1,
+      h2,
+      h3,
+      p,
+      a,
+      span,
+      img,
+      input,
+      label {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #ffffff;
+        color: #171717;
+        line-height: 1.6;
+      }
+
+      header {
+        background-color: #171717;
+        color: #ffffff;
+        padding: 20px 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 200;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .logo svg {
+        width: 75px;
+        height: 60px;
+        flex-shrink: 0;
+        background-color: #ffffff;
+        padding: 4px;
+      }
+
+      .logo-text h2 {
+        font-size: 22px;
+        letter-spacing: 1px;
+      }
+
+      .logo-text p {
+        color: #c5a880;
+        font-size: 12px;
+        letter-spacing: 3px;
+        margin-top: 5px;
+      }
+
+      #menu-toggle {
+        display: none;
+      }
+
+      .menu-btn {
+        font-size: 28px;
+        cursor: pointer;
+        color: #ffffff;
+        padding: 5px 10px;
+        user-select: none;
+        transition: color 0.2s ease;
+      }
+
+      .menu-btn:hover {
+        color: #c5a880;
+      }
+
+      .nav-drawer {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 5%;
+        background-color: #171717;
+        border-top: 1px solid #333333;
+        min-width: 220px;
+        padding: 15px 0;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        z-index: 210;
+      }
+
+      #menu-toggle:checked ~ .nav-drawer {
+        display: block;
+      }
+
+      .nav-drawer a {
+        display: block;
+        color: #ffffff;
+        text-decoration: none;
+        padding: 12px 25px;
+        font-size: 14px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        transition:
+          background-color 0.2s ease,
+          color 0.2s ease;
+      }
+
+      .nav-drawer a:hover,
+      .nav-drawer a.active-link {
+        background-color: #262626;
+        color: #c5a880;
+      }
+
+      .page-header {
+        padding: 75px 8% 45px;
+        border-bottom: 1px solid #eaeaea;
+      }
+
+      .eyebrow {
+        font-size: 12px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #9e7f56;
+        font-weight: bold;
+        margin-bottom: 14px;
+      }
+
+      .page-header h1 {
+        font-family: Georgia, serif;
+        font-size: 48px;
+        line-height: 1.15;
+        max-width: 760px;
+        margin-bottom: 20px;
+        color: #171717;
+      }
+
+      .page-header h1 span {
+        font-style: italic;
+        font-weight: normal;
+      }
+
+      .page-header p {
+        color: #666666;
+        font-size: 16px;
+        line-height: 1.8;
+        max-width: 680px;
+      }
+
+      .projects-section {
+        padding: 55px 8% 90px;
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+        gap: 32px;
+      }
+
+      .project-card {
+        border: 1px solid #e6e6e6;
+        background-color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease,
+          border-color 0.25s ease;
+      }
+
+      .project-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+        border-color: #c5a880;
+      }
+
+      .project-banner {
+        background-color: #171717;
+        color: #ffffff;
+        padding: 14px 24px;
+        border-bottom: 3px solid #c5a880;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .project-num {
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #c5a880;
+      }
+
+      .project-status {
+        font-size: 11px;
+        letter-spacing: 1px;
+        color: #aaaaaa;
+        text-transform: uppercase;
+      }
+
+      .project-visual {
+        height: 215px;
+        background-color: #f4f2ee;
+        border-bottom: 1px solid #eaeaea;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .project-visual::before {
+        content: attr(data-label);
+        position: absolute;
+        font-family: Georgia, serif;
+        font-size: 13px;
+        letter-spacing: 0.5px;
+        color: #777777;
+        padding: 0 16px;
+        text-align: center;
+        z-index: 0;
+      }
+
+      .project-visual img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        position: relative;
+        z-index: 1;
+        transition: transform 0.4s ease;
+      }
+
+      .project-card:hover .project-visual img {
+        transform: scale(1.03);
+      }
+
+      .project-body {
+        padding: 26px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .project-title {
+        font-family: Georgia, serif;
+        font-size: 22px;
+        color: #171717;
+        margin-bottom: 6px;
+      }
+
+      .project-location {
+        font-size: 13px;
+        color: #9e7f56;
+        font-weight: bold;
+        margin-bottom: 14px;
+      }
+
+      .project-desc {
+        font-size: 14px;
+        color: #555555;
+        line-height: 1.7;
+        flex-grow: 1;
+      }
+
+      .project-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 26px 24px;
+        border-top: 1px solid #eeeeee;
+        font-size: 12px;
+        color: #666666;
+      }
+
+      .project-link {
+        color: #171717;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding-bottom: 3px;
+        border-bottom: 1px solid #c5a880;
+        transition: color 0.2s ease;
+      }
+
+      .project-link:hover {
+        color: #9e7f56;
+      }
+
+      .project-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.75);
+        z-index: 500;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .project-modal:target {
+        display: flex;
+      }
+
+      .modal-box {
+        background-color: #ffffff;
+        color: #171717;
+        max-width: 640px;
+        width: 100%;
+        max-height: 92vh;
+        overflow-y: auto;
+        border-top: 4px solid #c5a880;
+        padding: 32px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        position: relative;
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 16px;
+        right: 22px;
+        text-decoration: none;
+        font-size: 28px;
+        line-height: 1;
+        color: #555555;
+      }
+
+      .modal-close:hover {
+        color: #171717;
+      }
+
+      .modal-image {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        margin-bottom: 20px;
+        border: 1px solid #e6e6e6;
+        display: block;
+        background-color: #f4f2ee;
+      }
+
+      .modal-eyebrow {
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #9e7f56;
+        font-weight: bold;
+        margin-bottom: 8px;
+      }
+
+      .modal-title {
+        font-family: Georgia, serif;
+        font-size: 28px;
+        margin-bottom: 4px;
+      }
+
+      .modal-sub {
+        font-size: 14px;
+        color: #666666;
+        margin-bottom: 20px;
+      }
+
+      .modal-desc {
+        font-size: 15px;
+        color: #444444;
+        line-height: 1.75;
+        margin-bottom: 24px;
+      }
+
+      .modal-specs {
+        background-color: #f9f8f6;
+        border: 1px solid #eceae4;
+        padding: 18px 20px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        font-size: 13px;
+      }
+
+      .modal-specs strong {
+        display: block;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #888888;
+        margin-bottom: 3px;
+      }
+
+      footer {
+        background-color: #171717;
+        color: #aaaaaa;
+        padding: 36px 8%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        font-size: 13px;
+      }
+
+      footer strong {
+        color: #ffffff;
+      }
+
+      @media screen and (max-width: 768px) {
+        header {
+          padding: 15px 5%;
+        }
+
+        .logo svg {
+          width: 60px;
+          height: 48px;
+        }
+
+        .logo-text h2 {
+          font-size: 17px;
+        }
+
+        .logo-text p {
+          font-size: 9px;
+          letter-spacing: 2px;
+        }
+
+        .nav-drawer {
+          right: 0;
+          width: 100%;
+        }
+
+        .page-header {
+          padding: 55px 7% 35px;
+        }
+
+        .page-header h1 {
+          font-size: 36px;
+        }
+
+        .projects-section {
+          padding: 40px 7% 70px;
+        }
+
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .modal-specs {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <a href="index.html" class="logo">
+        <svg
+          viewBox="0 0 140 105"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-label="Arkitek JAS Logo"
+        >
+          <polygon
+            points="12,36 74,14 130,36 123,39 74,20 19,39"
+            fill="#CFC0B8"
+          />
+          <polygon points="12,36 19,39 19,56 12,53" fill="#8E7E76" />
+          <polygon points="19,39 74,20 74,36 19,56" fill="#6E5F58" />
+          <polygon points="74,20 123,39 123,56 74,36" fill="#8C7B73" />
+          <polygon points="123,39 130,36 130,53 123,56" fill="#5C4E48" />
+
+          <polygon points="21,45 68,28 73,30 26,47" fill="#D6C7BF" />
+          <polygon points="21,45 26,47 26,62 21,60" fill="#8E7E76" />
+          <polygon points="26,47 73,30 73,45 26,62" fill="#A6958D" />
+
+          <polygon points="30,60 74,43 118,60 74,78" fill="#DED0C8" />
+          <polygon points="46,60 74,49 102,60 74,71" fill="#ffffff" />
+          <polygon points="46,60 74,49 74,54 52,62" fill="#7D6E67" />
+          <polygon points="74,49 102,60 96,62 74,54" fill="#9A8981" />
+          <polygon points="30,60 74,78 74,88 30,70" fill="#8E7E76" />
+          <polygon points="74,78 118,60 118,70 74,88" fill="#B2A29A" />
+        </svg>
+
+        <div class="logo-text">
+          <h2>ARKITEK JAS</h2>
+          <p>CONSULTANCY &amp; DESIGN</p>
+        </div>
+      </a>
+
+      <input type="checkbox" id="menu-toggle" />
+      <label for="menu-toggle" class="menu-btn" aria-label="Toggle Menu"
+        >&#9776;</label
+      >
+
+      <nav class="nav-drawer">
+        <a href="index.html#home">Home</a>
+        <a href="projects.html" class="active-link">Projects</a>
+        <a href="staff.html">Staff</a>
+        <a href="principal.html">Principal Architect</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="page-header">
+      <div class="eyebrow">Selected Portfolio</div>
+      <h1>Architectural works across <span>Sabah.</span></h1>
+      <p>
+        High-altitude mountain facilities, shoplots, school halls, and
+        veterinary laboratories delivered by Arkitek JAS.
+      </p>
+    </section>
+
+    <main class="projects-section">
+      <div class="projects-grid">
+        <article class="project-card">
+          <div class="project-banner">
+            <span class="project-num">Project 01</span>
+            <span class="project-status">Completed</span>
+          </div>
+          <div
+            class="project-visual"
+            data-label="Layang Layang Mount Kinabalu .jpg"
+          >
+            <img
+              src="Layang%20Layang%20Mount%20Kinabalu%20.jpg"
+              alt="Layang Layang Mount Kinabalu"
+            />
+          </div>
+          <div class="project-body">
+            <h2 class="project-title">Layang Layang Mount Kinabalu</h2>
+            <p class="project-location">Mount Kinabalu, Ranau, Sabah</p>
+            <p class="project-desc">
+              Two-storey pitched-roof mountain lodge and climber rest facility
+              elevated on steel columns over steep montane terrain, complete
+              with covered perimeter verandahs and stepped access decks.
+            </p>
+          </div>
+          <div class="project-footer">
+            <span>Mountain Facility</span>
+            <a href="#proj-layang-layang" class="project-link"
+              >Project Details</a
+            >
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-banner">
+            <span class="project-num">Project 02</span>
+            <span class="project-status">Completed</span>
+          </div>
+          <div class="project-visual" data-label="Matunggong Shoplots.jpeg">
+            <img src="Matunggong%20Shoplots.jpeg" alt="Matunggong Shoplots" />
+          </div>
+          <div class="project-body">
+            <h2 class="project-title">Matunggong Shoplots</h2>
+            <p class="project-location">Matunggong, Kudat, Sabah</p>
+            <p class="project-desc">
+              Single-storey shoplot block featuring wide cantilevered eaves,
+              shaded pedestrian walkways, clerestory roof ventilation, and
+              integrated forecourt parking.
+            </p>
+          </div>
+          <div class="project-footer">
+            <span>Shoplot Development</span>
+            <a href="#proj-matunggong" class="project-link">Project Details</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-banner">
+            <span class="project-num">Project 03</span>
+            <span class="project-status">Completed</span>
+          </div>
+          <div
+            class="project-visual"
+            data-label="Dewan SK Rancha Rancha Labuan.jpeg"
+          >
+            <img
+              src="Dewan%20SK%20Rancha%20Rancha%20Labuan.jpeg"
+              alt="Dewan SK Rancha Rancha"
+            />
+          </div>
+          <div class="project-body">
+            <h2 class="project-title">Dewan SK Rancha Rancha</h2>
+            <p class="project-location">Rancha Rancha</p>
+            <p class="project-desc">
+              Elevated open-air school multi-purpose hall and covered court
+              featuring a steel truss roof, slatted louvred screening for
+              cross-ventilation, and column-supported ground-level activity
+              space.
+            </p>
+          </div>
+          <div class="project-footer">
+            <span>School Hall &amp; Court</span>
+            <a href="#proj-dewan-rancha-rancha" class="project-link"
+              >Project Details</a
+            >
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-banner">
+            <span class="project-num">Project 04</span>
+            <span class="project-status">Completed</span>
+          </div>
+          <div
+            class="project-visual"
+            data-label="Makmal Veterinar Kinarut .jpeg"
+          >
+            <img
+              src="Makmal%20Veterinar%20Kinarut%20.jpeg"
+              alt="Makmal Veterinar Kinarut"
+            />
+          </div>
+          <div class="project-body">
+            <h2 class="project-title">Makmal Veterinar Kinarut</h2>
+            <p class="project-location">Kinarut, Papar, Sabah</p>
+            <p class="project-desc">
+              Two-storey veterinary laboratory and operational facility designed
+              with horizontal sun-shading louvre screens, upper sun-breakers
+              over glazing, and organised paved parking and circulation lanes.
+            </p>
+          </div>
+          <div class="project-footer">
+            <span>Veterinary Facility</span>
+            <a href="#proj-makmal-veterinar-kinarut" class="project-link"
+              >Project Details</a
+            >
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <div id="proj-layang-layang" class="project-modal">
+      <div class="modal-box">
+        <a href="#" class="modal-close" aria-label="Close project details"
+          >&times;</a
+        >
+        <img
+          src="Layang%20Layang%20Mount%20Kinabalu%20.jpg"
+          alt="Layang Layang Mount Kinabalu"
+          class="modal-image"
+        />
+        <div class="modal-eyebrow">Project 01</div>
+        <h2 class="modal-title">Layang Layang Mount Kinabalu</h2>
+        <p class="modal-sub">Mount Kinabalu, Ranau, Sabah &bull; Completed</p>
+        <p class="modal-desc">
+          Constructed in the high-altitude mist belt of Mount Kinabalu, the
+          Layang Layang facility uses lightweight steel-framed structural stilts
+          and stepped boardwalk staircases to minimize ground disturbance on
+          steep montane slopes while sheltering climbers from wind and rain.
+        </p>
+        <div class="modal-specs">
+          <div><strong>Typology</strong>Mountain Lodge &amp; Rest Station</div>
+          <div><strong>Location</strong>Mount Kinabalu, Sabah</div>
+          <div>
+            <strong>Structural System</strong>Elevated Steel Frame &amp; Pitched
+            Roof
+          </div>
+          <div><strong>Status</strong>Completed</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="proj-matunggong" class="project-modal">
+      <div class="modal-box">
+        <a href="#" class="modal-close" aria-label="Close project details"
+          >&times;</a
+        >
+        <img
+          src="Matunggong%20Shoplots.jpeg"
+          alt="Matunggong Shoplots"
+          class="modal-image"
+        />
+        <div class="modal-eyebrow">Project 02</div>
+        <h2 class="modal-title">Matunggong Shoplots</h2>
+        <p class="modal-sub">Matunggong, Kudat, Sabah &bull; Completed</p>
+        <p class="modal-desc">
+          Contemporary single-storey shoplot rows organized around an open
+          vehicle forecourt, designed with deep overhanging eaves for tropical
+          rain protection, raised clerestory roof vents for passive airflow, and
+          clear pedestrian aprons.
+        </p>
+        <div class="modal-specs">
+          <div><strong>Typology</strong>Single-Storey Shoplots</div>
+          <div><strong>Location</strong>Matunggong, Kudat, Sabah</div>
+          <div>
+            <strong>Key Features</strong>Overhanging Eaves &amp; Clerestory Roof
+          </div>
+          <div><strong>Status</strong>Completed</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="proj-dewan-rancha-rancha" class="project-modal">
+      <div class="modal-box">
+        <a href="#" class="modal-close" aria-label="Close project details"
+          >&times;</a
+        >
+        <img
+          src="Dewan%20SK%20Rancha%20Rancha%20Labuan.jpeg"
+          alt="Dewan SK Rancha Rancha"
+          class="modal-image"
+        />
+        <div class="modal-eyebrow">Project 03</div>
+        <h2 class="modal-title">Dewan SK Rancha Rancha</h2>
+        <p class="modal-sub">Rancha Rancha &bull; Completed</p>
+        <p class="modal-desc">
+          School multi-purpose hall and covered court designed with reinforced
+          concrete columns, a pitched steel roof structure, and vertical
+          timber-toned louvre screens that permit continuous cross-breezes and
+          natural daylight while shielding students from sun and rain.
+        </p>
+        <div class="modal-specs">
+          <div>
+            <strong>Typology</strong>School Multi-Purpose Hall &amp; Court
+          </div>
+          <div><strong>Location</strong>Rancha Rancha</div>
+          <div>
+            <strong>Design Features</strong>Louvre Screens &amp; Covered Court
+          </div>
+          <div><strong>Status</strong>Completed</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="proj-makmal-veterinar-kinarut" class="project-modal">
+      <div class="modal-box">
+        <a href="#" class="modal-close" aria-label="Close project details"
+          >&times;</a
+        >
+        <img
+          src="Makmal%20Veterinar%20Kinarut%20.jpeg"
+          alt="Makmal Veterinar Kinarut"
+          class="modal-image"
+        />
+        <div class="modal-eyebrow">Project 04</div>
+        <h2 class="modal-title">Makmal Veterinar Kinarut</h2>
+        <p class="modal-sub">Kinarut, Papar, Sabah &bull; Completed</p>
+        <p class="modal-desc">
+          Purpose-built two-storey veterinary laboratory block with an adjacent
+          wing, finished in clean white render with dark horizontal louvre
+          screens, overhanging sun-shading fins along upper windows, and
+          structured site access roads and parking bays.
+        </p>
+        <div class="modal-specs">
+          <div><strong>Typology</strong>Veterinary Laboratory Facility</div>
+          <div><strong>Location</strong>Kinarut, Papar, Sabah</div>
+          <div>
+            <strong>Facade Features</strong>Horizontal Louvres &amp; Sun Fins
+          </div>
+          <div><strong>Status</strong>Completed</div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div>&copy; 2026 <strong>ARKITEK JAS</strong>. All rights reserved.</div>
+      <div>Damai Plaza, Kota Kinabalu, Sabah</div>
+    </footer>
+  </body>
+</html>
