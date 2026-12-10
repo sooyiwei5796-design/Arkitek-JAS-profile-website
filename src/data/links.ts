@@ -1,6 +1,6 @@
 import { nav } from "./site";
 
-export type Style = "modern" | "classic";
+export type Style = "modern" | "classic" | "classic2";
 
 /** Link to a page inside one prototype style, e.g. href("modern", "team") -> "/modern/team". */
 export const href = (style: Style, page: string) =>

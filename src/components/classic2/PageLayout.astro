@@ -1,0 +1,57 @@
+---
+// Classic 2 inner page: photo strip, then a white page with a dark section menu on the left
+// and breadcrumb, title and content on the right.
+import { href } from "../../data/links";
+
+interface Props {
+  section: string; // e.g. "About"
+  title: string; // page heading
+  subnav: { label: string; url: string }[];
+  image?: string;
+}
+const { section, title, subnav, image } = Astro.props;
+const style = "classic2";
+---
+
+<!-- Gap that lets the background photograph show between header and page -->
+<div class="mx-auto h-16 max-w-6xl sm:h-28" aria-hidden="true"></div>
+
+<main id="main" class="mx-auto grid max-w-6xl bg-paper md:grid-cols-[15rem_1fr]">
+  <aside class="order-last border-t-4 border-bronze bg-charcoal text-white md:order-none" aria-label={`${section} sections`}>
+    <p class="px-6 pt-6 text-2xl font-bold">{section}</p>
+    <ul class="mt-4 pb-6">
+      {
+        subnav.map((item) => (
+          <li>
+            <a href={item.url} class="block px-6 py-2 text-base text-white/85 hover:bg-white/10 hover:text-white">
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </aside>
+
+  <div class="min-w-0 border-t-4 border-line px-5 py-8 sm:px-10">
+    <nav aria-label="Breadcrumb" class="text-sm text-muted">
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li><span class="mr-1 inline-block size-2.5 bg-bronze align-middle" aria-hidden="true"></span><a href={href(style, "")} class="hover:text-ink hover:underline">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">{section}</li>
+      </ol>
+    </nav>
+
+    <div class="mt-5 flex flex-wrap items-end justify-between gap-6 border-b border-line pb-4">
+      <h1 class="text-4xl">{title}</h1>
+      {
+        image && (
+          <img src={image} alt="" width="1800" height="1200" class="hidden h-20 w-40 object-cover sm:block" />
+        )
+      }
+    </div>
+
+    <div class="classic2-prose mt-8 space-y-12">
+      <slot />
+    </div>
+  </div>
+</main>

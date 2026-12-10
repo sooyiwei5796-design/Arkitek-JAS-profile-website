@@ -4,9 +4,11 @@ import ModernHeader from "../components/modern/Header.astro";
 import ModernFooter from "../components/modern/Footer.astro";
 import ClassicHeader from "../components/classic/Header.astro";
 import ClassicFooter from "../components/classic/Footer.astro";
+import Classic2Header from "../components/classic2/Header.astro";
+import Classic2Footer from "../components/classic2/Footer.astro";
 import { firm } from "../data/site";
 
-export type Style = "modern" | "classic";
+export type Style = "modern" | "classic" | "classic2";
 
 interface Props {
   title: string;
@@ -41,11 +43,13 @@ const fullTitle = title === firm.name ? `${firm.name} | Architects in Kota Kinab
 
     {style === "modern" && <ModernHeader style={style} current={current} overlay={overlay} />}
     {style === "classic" && <ClassicHeader style={style} current={current} />}
+    {style === "classic2" && <Classic2Header style={style} current={current} />}
 
     <slot />
 
     {style === "modern" && <ModernFooter style={style} />}
     {style === "classic" && <ClassicFooter style={style} />}
+    {style === "classic2" && <Classic2Footer style={style} />}
 
     <script>
       // Open/close native <dialog>s. Esc, focus trapping and focus return come from the browser.

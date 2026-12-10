@@ -9,6 +9,10 @@ import ClassicAbout from "../../components/classic/About.astro";
 import ClassicServices from "../../components/classic/Services.astro";
 import ClassicProjects from "../../components/classic/Projects.astro";
 import ClassicContact from "../../components/classic/Contact.astro";
+import Classic2About from "../../components/classic2/About.astro";
+import Classic2Services from "../../components/classic2/Services.astro";
+import Classic2Projects from "../../components/classic2/Projects.astro";
+import Classic2Contact from "../../components/classic2/Contact.astro";
 import type { Style } from "../../data/links";
 
 const pages = {
@@ -18,6 +22,7 @@ const pages = {
       "Arkitek JAS is an architectural practice in Kota Kinabalu, Sabah, founded in 1991. Company profile, history and registration.",
     modern: ModernAbout,
     classic: ClassicAbout,
+    classic2: Classic2About,
   },
   services: {
     title: "Services",
@@ -25,24 +30,27 @@ const pages = {
       "Architectural design, planning, project management and interior design in Sabah, from the first site visit to handover.",
     modern: ModernServices,
     classic: ClassicServices,
+    classic2: Classic2Services,
   },
   projects: {
     title: "Projects",
     description: "Selected buildings by Arkitek JAS across Sabah and Labuan: shoplots, school halls, laboratories and more.",
     modern: ModernProjects,
     classic: ClassicProjects,
+    classic2: Classic2Projects,
   },
   contact: {
     title: "Contact",
     description: "Contact Arkitek JAS at Damai Plaza 3, Luyang, Kota Kinabalu, or send an enquiry online.",
     modern: ModernContact,
     classic: ClassicContact,
+    classic2: Classic2Contact,
   },
 };
 type Page = keyof typeof pages;
 
 export function getStaticPaths() {
-  const styles = ["modern", "classic"];
+  const styles = ["modern", "classic", "classic2"];
   const names = ["about", "services", "projects", "contact"];
   return styles.flatMap((style) => names.map((page) => ({ params: { style, page } })));
 }

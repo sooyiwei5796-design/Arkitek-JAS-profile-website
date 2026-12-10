@@ -1,0 +1,55 @@
+---
+import PageLayout from "./PageLayout.astro";
+import SectionTitle from "./SectionTitle.astro";
+import { projects } from "../../data/site";
+import { href } from "../../data/links";
+
+const style = "classic2";
+const base = href(style, "projects");
+---
+
+<PageLayout
+  section="Projects"
+  title="Featured Projects"
+  image={projects[2].image}
+  subnav={projects.map((p) => ({ label: p.title, url: `${base}#${p.slug}` }))}
+>
+  <p class="text-lg">A selection of completed buildings across Sabah and Labuan.</p>
+
+  {
+    projects.map((p, i) => (
+      <section aria-labelledby={p.slug}>
+        <SectionTitle id={p.slug}>{p.title}</SectionTitle>
+        <div class="mt-5 grid gap-6 lg:grid-cols-[1.2fr_1fr]">
+          <img
+            src={p.image}
+            alt={`${p.title}, ${p.location}`}
+            width="1800"
+            height="1200"
+            loading={i === 0 ? "eager" : "lazy"}
+            decoding="async"
+            class="aspect-[3/2] w-full object-cover"
+          />
+          <div>
+            <p class="text-lg">{p.description}</p>
+            <table class="mt-4 w-full border border-line text-left text-base">
+              <caption class="sr-only">Project details</caption>
+              <tbody class="divide-y divide-line">
+                {[
+                  { label: "Location", value: p.location },
+                  { label: "Status", value: p.year ? `${p.status}, ${p.year}` : p.status },
+                  ...p.specs,
+                ].map((s) => (
+                  <tr class="even:bg-surface">
+                    <th scope="row" class="w-2/5 px-3 py-2 font-medium text-muted">{s.label}</th>
+                    <td class="px-3 py-2">{s.value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+</PageLayout>

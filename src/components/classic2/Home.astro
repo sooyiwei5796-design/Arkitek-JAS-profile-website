@@ -1,0 +1,105 @@
+---
+// Classic 2 home: the background photograph fills the screen, with three dark boxes over its
+// lower part (services, featured projects, credentials), as on early-2000s corporate sites.
+import { firm, services, projects, memberships } from "../../data/site";
+import { href } from "../../data/links";
+
+const style = "classic2";
+const box = "border-t-4 border-bronze bg-charcoal/90 p-5 text-white backdrop-blur-sm";
+const boxTitle = "text-xl font-bold";
+---
+
+<main id="main" class="mx-auto max-w-6xl px-0 sm:px-0">
+  <!-- Short line over the photograph -->
+  <div class="flex min-h-[38svh] items-end px-5 pt-16 pb-8 sm:px-8 lg:min-h-[46svh]">
+    <div class="text-white [text-shadow:0_2px_12px_rgb(0_0_0/0.6)]">
+      <p class="text-base font-semibold tracking-widest uppercase">Kota Kinabalu, Sabah · Since 1991</p>
+      <h1 class="mt-2 max-w-3xl text-4xl font-bold sm:text-5xl">Architecture, planning and design for Sabah</h1>
+    </div>
+  </div>
+
+  <div class="grid gap-3 px-3 sm:px-0 lg:grid-cols-[1.9fr_1fr_1fr]">
+    <!-- Services -->
+    <section aria-labelledby="c2-services" class={box}>
+      <h2 id="c2-services" class={boxTitle}>Our Services</h2>
+      <ul class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          services.map((s, i) => (
+            <li>
+              <a href={`${href(style, "services")}#service-${s.num}`} class="group block no-underline">
+                <img
+                  src={projects[i % projects.length].image}
+                  alt=""
+                  width="1800"
+                  height="1200"
+                  loading="lazy"
+                  class="aspect-[4/3] w-full object-cover opacity-90 transition-opacity group-hover:opacity-100"
+                />
+                <h3 class="mt-2 text-base leading-snug font-bold group-hover:underline">{s.title}</h3>
+                <p class="mt-1 text-sm text-white/80">{s.summary}</p>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a href={href(style, "services")} class="mt-4 inline-block text-sm font-bold text-white underline underline-offset-4">
+        Read more about our services »
+      </a>
+    </section>
+
+    <!-- Featured projects -->
+    <section aria-labelledby="c2-projects" class={box}>
+      <h2 id="c2-projects" class={boxTitle}>Featured Projects</h2>
+      <img
+        src={projects[1].image}
+        alt={`${projects[1].title}, ${projects[1].location}`}
+        width="1800"
+        height="1200"
+        loading="lazy"
+        class="mt-4 aspect-[16/9] w-full object-cover"
+      />
+      <ul class="mt-3 space-y-2.5 text-sm">
+        {
+          projects.map((p) => (
+            <li>
+              <a href={`${href(style, "projects")}#${p.slug}`} class="font-bold text-white hover:underline">
+                {p.title}
+              </a>
+              <span class="block text-white/75">{p.location}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <a href={href(style, "projects")} class="mt-4 inline-block text-sm font-bold text-white underline underline-offset-4">
+        View all projects »
+      </a>
+    </section>
+
+    <!-- Credentials -->
+    <section aria-labelledby="c2-credentials" class={box}>
+      <h2 id="c2-credentials" class={boxTitle}>Credentials</h2>
+      <ul class="mt-4 space-y-3 text-sm">
+        <li>
+          <span class="font-bold">Established 1991</span>
+          <span class="block text-white/75">Practising in Kota Kinabalu for 35 years</span>
+        </li>
+        <li>
+          <span class="font-bold">MOF registered</span>
+          <span class="block text-white/75">Reg. No. {firm.registration}</span>
+        </li>
+        <li>
+          <span class="font-bold">Universiti Brunei Darussalam</span>
+          <span class="block text-white/75">Principal was Project Architect for the B$150 million campus</span>
+        </li>
+        <li>
+          <span class="font-bold">Members of</span>
+          <span class="block text-white/75">{memberships.map((m) => m.code).join(" · ")}</span>
+        </li>
+      </ul>
+      <a href={href(style, "about")} class="mt-4 inline-block text-sm font-bold text-white underline underline-offset-4">
+        About the firm »
+      </a>
+    </section>
+  </div>
+  <div class="h-3" aria-hidden="true"></div>
+</main>

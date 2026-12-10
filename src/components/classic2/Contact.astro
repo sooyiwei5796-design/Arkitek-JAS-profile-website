@@ -1,0 +1,63 @@
+---
+import PageLayout from "./PageLayout.astro";
+import SectionTitle from "./SectionTitle.astro";
+import EnquiryForm from "../EnquiryForm.astro";
+import { firm } from "../../data/site";
+import { href } from "../../data/links";
+
+const base = href("classic2", "contact");
+---
+
+<PageLayout
+  section="Contact Us"
+  title="Contact Us"
+  subnav={[
+    { label: "Enquiry form", url: `${base}#enquiry` },
+    { label: "Our office", url: `${base}#office` },
+    { label: "Location map", url: `${base}#map` },
+  ]}
+>
+  <p class="text-lg">Tell us about your site and what you would like to build. We reply to every enquiry by email.</p>
+
+  <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+    <section aria-labelledby="enquiry">
+      <SectionTitle id="enquiry">Enquiry form</SectionTitle>
+      <div class="mt-5">
+        <EnquiryForm variant="classic" />
+      </div>
+    </section>
+
+    <section aria-labelledby="office">
+      <SectionTitle id="office">Our office</SectionTitle>
+      <address class="mt-5 text-lg not-italic">
+        <strong class="block">{firm.name}</strong>
+        {firm.address.map((line) => <span class="block">{line}</span>)}
+      </address>
+      <p class="mt-4 text-lg font-bold">Email</p>
+      <ul class="text-lg">
+        {firm.emails.map((email) => <li><a href={`mailto:${email}`} class="link-inline break-all">{email}</a></li>)}
+      </ul>
+      {
+        firm.phone && (
+          <p class="mt-4 text-lg">
+            <strong>Phone:</strong>{" "}
+            <a href={`tel:${firm.phone.replace(/[^+\d]/g, "")}`} class="link-inline">
+              {firm.phone}
+            </a>
+          </p>
+        )
+      }
+      <a href={firm.mapsUrl} class="link-inline mt-4 inline-block text-lg" rel="noopener">Open in Google Maps »</a>
+    </section>
+  </div>
+
+  <section aria-labelledby="map">
+    <SectionTitle id="map">Location map</SectionTitle>
+    <iframe
+      title="Map: Damai Plaza 3, Luyang, Kota Kinabalu"
+      src="https://www.google.com/maps?q=Damai+Plaza+3,+Jalan+Damai,+Luyang,+Kota+Kinabalu&output=embed"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      class="mt-5 h-96 w-full border border-line"></iframe>
+  </section>
+</PageLayout>

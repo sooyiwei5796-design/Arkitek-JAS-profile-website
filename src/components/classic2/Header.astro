@@ -1,0 +1,54 @@
+---
+// Classic 2 header: white strip inside the centred page. Logo and firm name on the left,
+// small utility links above a bold menu on the right. The menu never hides behind a button.
+import Logo from "../Logo.astro";
+import { firm } from "../../data/site";
+import { href, navFor, type Style } from "../../data/links";
+
+interface Props {
+  style: Style;
+  current: string;
+}
+const { style, current } = Astro.props;
+const links = navFor(style, current);
+---
+
+<header class="mx-auto max-w-6xl bg-paper text-ink">
+  <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 px-5 pt-4 pb-3 sm:px-8">
+    <a href={href(style, "")} class="flex items-center gap-3 no-underline">
+      <Logo class="h-14 w-auto shrink-0" />
+      <span class="flex flex-col leading-tight">
+        <span class="text-2xl font-bold tracking-wide">ARKITEK JAS</span>
+        <span class="text-sm text-muted"><span lang="zh-Hans">{firm.nameZh}</span><span class="hidden sm:inline"> · ({firm.registration})</span></span>
+      </span>
+    </a>
+
+    <div class="flex w-full flex-col items-stretch gap-2 lg:w-auto lg:items-end">
+      <p class="hidden text-sm text-muted lg:block">
+        <a href={href(style, "contact")} class="hover:text-ink hover:underline">Contact us</a>
+        <span aria-hidden="true" class="mx-1">|</span>
+        <a href={`mailto:${firm.emails[0]}`} class="hover:text-ink hover:underline">{firm.emails[0]}</a>
+      </p>
+      <nav aria-label="Main">
+        <ul class="grid grid-cols-3 gap-1 lg:flex lg:gap-7">
+          {
+            links.map((link) => (
+              <li>
+                <a
+                  href={link.url}
+                  aria-current={link.current ? "page" : undefined}
+                  class:list={[
+                    "flex min-h-11 items-center justify-center border-b-[3px] px-1 text-[1.05rem] font-bold no-underline transition-colors",
+                    link.current ? "border-bronze text-ink" : "border-transparent text-ink/80 hover:border-ink/30 hover:text-ink",
+                  ]}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>

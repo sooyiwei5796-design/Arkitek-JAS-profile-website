@@ -8,10 +8,10 @@ import Base from "../layouts/Base.astro";
     <p class="text-base font-semibold tracking-widest text-muted uppercase">Arkitek JAS · website preview</p>
     <h1 class="mt-4 text-5xl">Choose a style</h1>
     <p class="mt-5 max-w-2xl text-xl text-muted">
-      Both versions have the same six pages and the same content. Only the design differs. Open each one, click
+      All versions have the same six pages and the same content. Only the design differs. Open each one, click
       through the pages, and tell us which you prefer.
     </p>
-    <ul class="mt-12 grid gap-6 md:grid-cols-2">
+    <ul class="mt-12 grid gap-6 md:grid-cols-3">
       <li class="border border-line p-8">
         <h2 class="text-3xl">A · Modern</h2>
         <p class="mt-3 text-muted">
@@ -25,6 +25,14 @@ import Base from "../layouts/Base.astro";
           Traditional layout: photo banner, tab menu and boxed panels with clear titles. Everything visible, no pop-ups.
         </p>
         <a href="/classic/" class="btn btn-primary mt-6">Open Classic</a>
+      </li>
+      <li class="border border-line p-8">
+        <h2 class="text-3xl">C · Classic 2</h2>
+        <p class="mt-3 text-muted">
+          Corporate portal: a large photo behind a centred page, three summary boxes on the home page and a side menu on
+          every page.
+        </p>
+        <a href="/classic2/" class="btn btn-primary mt-6">Open Classic 2</a>
       </li>
     </ul>
   </main>

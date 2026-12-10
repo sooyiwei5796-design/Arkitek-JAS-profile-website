@@ -1,0 +1,85 @@
+---
+import PageLayout from "./PageLayout.astro";
+import SectionTitle from "./SectionTitle.astro";
+import Portrait from "../Portrait.astro";
+import { firm, stats, memberships, team, projects } from "../../data/site";
+import { href } from "../../data/links";
+
+const style = "classic2";
+const principal = team.find((p) => p.id === "principal")!;
+const base = href(style, "about");
+const timeline = [
+  { year: "1986–1990", text: "The Principal serves as Project Architect for the Universiti Brunei Darussalam campus." },
+  { year: "1991", text: "Arkitek JAS is founded in Kota Kinabalu." },
+  { year: "1992", text: "Registered with the State and Federal Ministry of Finance." },
+  { year: "Today", text: "Homes, shoplots, schools, laboratories and public buildings across Sabah, Labuan and Brunei." },
+];
+const row = "even:bg-surface";
+---
+
+<PageLayout
+  section="About"
+  title="Introduction"
+  image={projects[0].image}
+  subnav={[
+    { label: "Introduction", url: `${base}#profile` },
+    { label: "History", url: `${base}#history` },
+    { label: "Our Principal", url: `${base}#principal` },
+    { label: "Memberships", url: `${base}#memberships` },
+    { label: "Our Team", url: href(style, "team") },
+  ]}
+>
+  <section aria-labelledby="profile">
+    <SectionTitle id="profile">Company profile</SectionTitle>
+    <p class="mt-4 text-lg">{firm.intro}</p>
+    <table class="mt-6 w-full border border-line text-left text-base">
+      <caption class="sr-only">Company facts</caption>
+      <tbody class="divide-y divide-line">
+        <tr class={row}><th scope="row" class="w-1/2 px-3 py-2 font-medium text-muted">Company name</th><td class="px-3 py-2 font-bold">{firm.name} <span lang="zh-Hans" class="font-normal">({firm.nameZh})</span></td></tr>
+        <tr class={row}><th scope="row" class="px-3 py-2 font-medium text-muted">Established</th><td class="px-3 py-2 font-bold">{firm.established}</td></tr>
+        <tr class={row}><th scope="row" class="px-3 py-2 font-medium text-muted">MOF registration</th><td class="px-3 py-2 font-bold">{firm.registration}</td></tr>
+        {stats.slice(1).map((s) => <tr class={row}><th scope="row" class="px-3 py-2 font-medium text-muted">{s.label}</th><td class="px-3 py-2 font-bold">{s.value}</td></tr>)}
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="history">
+    <SectionTitle id="history">History</SectionTitle>
+    <ol class="mt-4 divide-y divide-line border-y border-line">
+      {
+        timeline.map((t) => (
+          <li class="grid gap-1 py-3 sm:grid-cols-[9rem_1fr] sm:gap-4">
+            <span class="text-lg font-bold">{t.year}</span>
+            <span class="text-lg">{t.text}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section aria-labelledby="principal">
+    <SectionTitle id="principal">Our Principal</SectionTitle>
+    <div class="mt-5 grid gap-6 sm:grid-cols-[11rem_1fr]">
+      <Portrait person={principal} class="max-w-44" />
+      <div>
+        <p class="text-xl font-bold">{principal.name}</p>
+        <p class="text-base text-muted">{principal.role} · {principal.credentials}</p>
+        <p class="mt-3 text-lg">{principal.bio}</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="memberships">
+    <SectionTitle id="memberships">Professional memberships</SectionTitle>
+    <ul class="mt-5 grid gap-3 sm:grid-cols-2">
+      {
+        memberships.map((m) => (
+          <li class="flex items-center gap-4 border border-line p-3">
+            <span class="flex size-14 shrink-0 items-center justify-center bg-charcoal text-base font-bold text-white">{m.code}</span>
+            <span class="text-base">{m.name}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</PageLayout>

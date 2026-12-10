@@ -22,6 +22,9 @@
   --color-accent: #141414;
   --color-accent-dark: #3a3a3a;
   --color-accent-soft: #f5f5f5;
+  /* Classic 2 only: decorative bars, taken from the logo. Not used for text. */
+  --color-bronze: #8e7e76;
+  --color-charcoal: #1f1f1f;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -165,5 +168,18 @@
     to {
       transform: none;
     }
+  }
+}
+
+/* Classic 2: a fixed photograph behind a centred page, like early-2000s corporate sites.
+   A dark layer keeps the white text on the home boxes readable. */
+body[data-style="classic2"] {
+  background:
+    linear-gradient(rgb(20 20 20 / 0.35), rgb(20 20 20 / 0.55)),
+    #2b2b2b url("/images/stand-in/layang.jpg") center / cover no-repeat;
+}
+@media (min-width: 1024px) {
+  body[data-style="classic2"] {
+    background-attachment: fixed;
   }
 }
