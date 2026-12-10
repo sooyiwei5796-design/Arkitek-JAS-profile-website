@@ -1,0 +1,97 @@
+---
+// Enquiry form (name, email, message), sent through Web3Forms (free plan: 250 a month, spam filter).
+// Set PUBLIC_WEB3FORMS_KEY in .env (from web3forms.com, using the firm's email). Until then the form
+// says it is not connected and points to the email address instead of failing silently.
+import { firm } from "../data/site";
+
+interface Props {
+  variant: "modern" | "classic";
+}
+const { variant } = Astro.props;
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? "";
+const modern = variant === "modern";
+
+const field = modern
+  ? "mt-2 block w-full border-0 border-b border-ink/30 bg-transparent px-0 py-3 text-lg focus:border-ink focus:ring-0 focus-visible:outline-none"
+  : "mt-2 block w-full border border-ink/40 bg-paper px-4 py-3 text-lg focus:border-ink";
+const labelCls = modern ? "label text-muted" : "text-lg font-semibold";
+---
+
+<form
+  class="enquiry-form space-y-8"
+  action="https://api.web3forms.com/submit"
+  method="POST"
+  data-key={accessKey}
+  data-fallback-email={firm.emails[0]}
+>
+  <input type="hidden" name="access_key" value={accessKey} />
+  <input type="hidden" name="subject" value="New enquiry from the Arkitek JAS website" />
+  <input type="hidden" name="from_name" value="Arkitek JAS website" />
+  <!-- Honeypot: hidden from people, bots fill it in and get rejected. -->
+  <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+
+  <div>
+    <label for={`${variant}-name`} class={labelCls}>Your name</label>
+    <input id={`${variant}-name`} name="name" type="text" required autocomplete="name" class={field} />
+  </div>
+  <div>
+    <label for={`${variant}-email`} class={labelCls}>Email address</label>
+    <input
+      id={`${variant}-email`}
+      name="email"
+      type="email"
+      required
+      autocomplete="email"
+      spellcheck="false"
+      class={field}
+    />
+  </div>
+  <div>
+    <label for={`${variant}-message`} class={labelCls}>Message</label>
+    <textarea
+      id={`${variant}-message`}
+      name="message"
+      required
+      rows="6"
+      class={field}
+      placeholder="Tell us about your site, the building you have in mind and your timeline."></textarea>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-6">
+    <button type="submit" class={modern ? "cta cursor-pointer" : "btn btn-primary text-lg"}>
+      Send enquiry {modern && <span aria-hidden="true">→</span>}
+    </button>
+    <p class="form-status text-base" role="status" aria-live="polite"></p>
+  </div>
+</form>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>(".enquiry-form")) {
+    const status = form.querySelector<HTMLElement>(".form-status")!;
+    const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!form.dataset.key) {
+        status.textContent = `The form is not connected yet in this preview. Please email ${form.dataset.fallbackEmail}.`;
+        return;
+      }
+      button.disabled = true;
+      status.textContent = "Sending…";
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: new FormData(form),
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message);
+        form.reset();
+        status.textContent = "Thank you. Your enquiry has been sent, and we will reply by email.";
+      } catch {
+        status.textContent = `Sorry, the message could not be sent. Please email ${form.dataset.fallbackEmail}.`;
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>

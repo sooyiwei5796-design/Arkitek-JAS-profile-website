@@ -1,0 +1,100 @@
+---
+import PageHeader from "./PageHeader.astro";
+import Portrait from "../Portrait.astro";
+import { firm, stats, memberships, projects, team } from "../../data/site";
+import { href } from "../../data/links";
+
+const style = "modern";
+const principal = team.find((p) => p.id === "principal")!;
+const timeline = [
+  { year: "1986–1990", text: "The Principal serves as Project Architect for the Universiti Brunei Darussalam campus." },
+  { year: "1991", text: "Arkitek JAS is founded in Kota Kinabalu." },
+  { year: "1992", text: "Registered with the State and Federal Ministry of Finance." },
+  { year: "Today", text: "Homes, shoplots, schools, laboratories and public buildings across Sabah, Labuan and Brunei." },
+];
+---
+
+<main id="main">
+  <PageHeader label="About" intro={firm.intro}>
+    A Sabah practice, <em class="italic">since 1991.</em>
+  </PageHeader>
+
+  <div class="mx-auto max-w-[90rem] px-5 sm:px-10">
+    <img
+      src={projects[0].image}
+      alt={`${projects[0].title}, ${projects[0].location}`}
+      width="1800"
+      height="1200"
+      class="aspect-[21/9] w-full object-cover"
+    />
+  </div>
+
+  <!-- Facts -->
+  <section aria-label="Facts" class="mx-auto max-w-[90rem] px-5 py-20 sm:px-10 lg:py-28">
+    <dl class="grid grid-cols-2 gap-y-12 border-t border-line pt-10 lg:grid-cols-4">
+      {
+        stats.map((s) => (
+          <div class="flex flex-col-reverse">
+            <dt class="label mt-3 text-muted">{s.label}</dt>
+            <dd class="font-display text-6xl font-light">{s.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <!-- History -->
+  <section aria-labelledby="history-title" class="mx-auto max-w-[90rem] px-5 pb-20 sm:px-10 lg:pb-28">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <h2 id="history-title" class="text-5xl lg:col-span-3">History</h2>
+      <ol class="border-t border-ink lg:col-span-9">
+        {
+          timeline.map((t) => (
+            <li class="grid gap-2 border-b border-line py-7 sm:grid-cols-[12rem_1fr] sm:gap-8">
+              <span class="label text-muted">{t.year}</span>
+              <p class="font-display text-2xl font-light sm:text-3xl">{t.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Principal -->
+  <section aria-labelledby="principal-title" class="border-t border-line">
+    <div class="mx-auto grid max-w-[90rem] items-end gap-12 px-5 py-20 sm:px-10 lg:grid-cols-12 lg:py-28">
+      <div class="lg:col-span-4">
+        <Portrait person={principal} class="max-w-sm grayscale" />
+      </div>
+      <div class="lg:col-span-7 lg:col-start-6">
+        <p class="label text-muted">Founder and Principal</p>
+        <h2 id="principal-title" class="mt-4 text-5xl sm:text-6xl">{principal.name}</h2>
+        <p class="mt-3 text-base text-muted">{principal.credentials}</p>
+        <p class="mt-8 max-w-2xl text-lg">{principal.bio}</p>
+        <a href={`${href(style, "team")}`} class="cta mt-10">Meet the team <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Registration and memberships -->
+  <section aria-labelledby="members-title" class="border-t border-line">
+    <div class="mx-auto grid max-w-[90rem] gap-10 px-5 py-20 sm:px-10 lg:grid-cols-12 lg:py-28">
+      <h2 id="members-title" class="text-5xl lg:col-span-3">Registration</h2>
+      <div class="lg:col-span-9">
+        <p class="text-lg">
+          {firm.registrationNote}. Registration No. <strong class="font-semibold">{firm.registration}</strong>.
+        </p>
+        <ul class="mt-10 grid gap-x-8 gap-y-8 border-t border-line pt-8 sm:grid-cols-2">
+          {
+            memberships.map((m) => (
+              <li>
+                <p class="label">{m.code}</p>
+                <p class="mt-1 text-base text-muted">{m.name}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>

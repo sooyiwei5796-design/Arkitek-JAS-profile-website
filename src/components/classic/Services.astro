@@ -1,0 +1,54 @@
+---
+import PageLayout from "./PageLayout.astro";
+import Panel from "./Panel.astro";
+import { services, process } from "../../data/site";
+import { href } from "../../data/links";
+
+const style = "classic";
+---
+
+<PageLayout
+  title="Our Services"
+  intro="Four services, one team. We can take a project from the first site visit to handover, or help with one stage."
+>
+  <Panel title="At a glance" id="glance">
+    <ul class="grid gap-3 sm:grid-cols-2">
+      {
+        services.map((s) => (
+          <li>
+            <a href={`#service-${s.num}`} class="link-inline text-lg">
+              {s.num}. {s.title}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Panel>
+
+  {
+    services.map((s) => (
+      <Panel title={`${s.num}. ${s.title}`} id={`service-${s.num}`} class="scroll-mt-6">
+        <p class="text-lg">{s.summary}</p>
+        <h3 class="mt-5 text-lg font-bold">What this includes</h3>
+        <ul class="mt-2 list-disc space-y-1.5 pl-6 text-lg">
+          {s.items.map((item) => <li>{item}</li>)}
+        </ul>
+      </Panel>
+    ))
+  }
+
+  <Panel title="How a project runs" id="process">
+    <ol class="divide-y divide-line">
+      {
+        process.map((p, i) => (
+          <li class="grid gap-1 py-3 sm:grid-cols-[3rem_12rem_1fr] sm:gap-4">
+            <span class="text-xl font-bold">{i + 1}.</span>
+            <span class="text-lg font-bold">{p.title}</span>
+            <span class="text-lg">{p.text}</span>
+          </li>
+        ))
+      }
+    </ol>
+    <a href={href(style, "contact")} class="btn btn-primary mt-6">Send an enquiry</a>
+  </Panel>
+</PageLayout>

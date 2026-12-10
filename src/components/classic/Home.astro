@@ -1,0 +1,115 @@
+---
+import Panel from "./Panel.astro";
+import Sidebar from "./Sidebar.astro";
+import { firm, stats, services, projects } from "../../data/site";
+import { href } from "../../data/links";
+
+const style = "classic";
+const hero = projects[0];
+---
+
+<main id="main">
+  <!-- Photo banner, then the title on white (keeps the page bright) -->
+  <div class="mx-auto max-w-6xl px-5 pt-6">
+    <img
+      src={hero.image}
+      alt=""
+      width="1200"
+      height="800"
+      fetchpriority="high"
+      class="h-56 w-full border border-line object-cover sm:h-80"
+    />
+  </div>
+  <div class="mx-auto max-w-6xl px-5 py-10 text-center">
+    <p class="text-base font-semibold tracking-widest text-muted uppercase">Kota Kinabalu, Sabah · Since 1991</p>
+    <h1 class="mt-3 text-4xl font-extrabold tracking-wide uppercase sm:text-5xl">Buildings that endure their era</h1>
+    <p class="mx-auto mt-4 max-w-2xl text-lg text-muted">
+      Homes, shops, schools and public buildings across Malaysia and Brunei.
+    </p>
+  </div>
+
+  <div class="mx-auto grid max-w-6xl gap-5 px-5 py-6 lg:grid-cols-[1fr_18rem]">
+    <div class="space-y-5">
+      <Panel title="Welcome to Arkitek JAS" id="welcome">
+        <p>{firm.intro}</p>
+        <p class="mt-3">
+          Our Principal, Ar. Soo Joow Aon, was Project Architect for the B$150 million Universiti Brunei
+          Darussalam campus before founding the firm.{" "}
+          <a href={`${href(style, "team")}#principal`} class="link-inline">Read more about the Principal</a>.
+        </p>
+        <table class="mt-5 w-full border border-line text-left text-base">
+          <caption class="sr-only">Key facts</caption>
+          <tbody class="divide-y divide-line">
+            {
+              stats.map((s) => (
+                <tr class="even:bg-surface">
+                  <th scope="row" class="w-1/2 px-3 py-2 font-medium text-muted">{s.label}</th>
+                  <td class="px-3 py-2 text-xl font-bold">{s.value}</td>
+                </tr>
+              ))
+            }
+            <tr class="even:bg-surface">
+              <th scope="row" class="px-3 py-2 font-medium text-muted">MOF registration</th>
+              <td class="px-3 py-2 font-bold">{firm.registration}</td>
+            </tr>
+          </tbody>
+        </table>
+      </Panel>
+
+      <Panel title="Our projects" id="home-projects">
+        <ul class="grid gap-5 sm:grid-cols-2">
+          {
+            projects.map((p) => (
+              <li class="overflow-hidden rounded-lg border border-line">
+                <a href={`${href(style, "projects")}#${p.slug}`} class="group block no-underline">
+                  <div class="zoom-frame">
+                    <img
+                      src={p.image}
+                      alt=""
+                      width="1200"
+                      height="800"
+                      loading="lazy"
+                      decoding="async"
+                      class="aspect-[3/2] w-full bg-surface object-cover"
+                    />
+                  </div>
+                  <span class="block p-3">
+                    <span class="block text-lg font-bold text-accent underline underline-offset-4 group-hover:no-underline">
+                      {p.title}
+                    </span>
+                    <span class="block text-base text-muted">{p.location}</span>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-4 text-right">
+          <a href={href(style, "projects")} class="link-inline">View all projects »</a>
+        </p>
+      </Panel>
+
+      <Panel title="Our services" id="home-services">
+        <ol class="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+          {
+            services.map((s) => (
+              <li>
+                <h3 class="text-xl">
+                  <span class="text-accent">{s.num}.</span> {s.title}
+                </h3>
+                <ul class="mt-2 list-disc space-y-1 pl-5 text-base marker:text-accent">
+                  {s.items.slice(0, 3).map((item) => <li>{item}</li>)}
+                </ul>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="mt-4 text-right">
+          <a href={href(style, "services")} class="link-inline">Full list of services »</a>
+        </p>
+      </Panel>
+    </div>
+
+    <Sidebar />
+  </div>
+</main>

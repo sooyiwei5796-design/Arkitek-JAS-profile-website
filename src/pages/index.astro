@@ -1,0 +1,31 @@
+---
+// Prototype chooser: shows the client both styles side by side.
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Choose a style" description="Two design styles for the new Arkitek JAS website.">
+  <main id="main" class="mx-auto max-w-5xl px-4 py-16 sm:px-8">
+    <p class="text-base font-semibold tracking-widest text-muted uppercase">Arkitek JAS · website preview</p>
+    <h1 class="mt-4 text-5xl">Choose a style</h1>
+    <p class="mt-5 max-w-2xl text-xl text-muted">
+      Both versions have the same six pages and the same content. Only the design differs. Open each one, click
+      through the pages, and tell us which you prefer.
+    </p>
+    <ul class="mt-12 grid gap-6 md:grid-cols-2">
+      <li class="border border-line p-8">
+        <h2 class="text-3xl">A · Modern</h2>
+        <p class="mt-3 text-muted">
+          Bright and spacious, with large photos, gentle motion and a fold-out services list.
+        </p>
+        <a href="/modern/" class="btn btn-primary mt-6">Open Modern</a>
+      </li>
+      <li class="border border-line p-8">
+        <h2 class="text-3xl">B · Classic</h2>
+        <p class="mt-3 text-muted">
+          Traditional layout: photo banner, tab menu and boxed panels with clear titles. Everything visible, no pop-ups.
+        </p>
+        <a href="/classic/" class="btn btn-primary mt-6">Open Classic</a>
+      </li>
+    </ul>
+  </main>
+</Base>

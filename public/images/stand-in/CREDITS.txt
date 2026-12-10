@@ -1,0 +1,27 @@
+Stand-in photos for the website prototype only.
+Replace them with the client's own project photos before launch.
+Each photo is from Wikimedia Commons, cropped to 3:2 and resized. Licences require credit to the author.
+
+layang.jpg
+  Original: Kinabalu Sabah Borneo Kampong Kundasang 1.jpg
+  Author: kallerna
+  Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+  Source: https://commons.wikimedia.org/wiki/File:Kinabalu_Sabah_Borneo_Kampong_Kundasang_1.jpg
+
+shoplots.jpg
+  Original: Tamparuli Sabah OldShophouse-1.jpg
+  Author: CEphoto, Uwe Aranas
+  Licence: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+  Source: https://commons.wikimedia.org/wiki/File:Tamparuli_Sabah_OldShophouse-1.jpg
+
+dewan.jpg
+  Original: Sungai-Sungai Sabah Pre-School-01.jpg
+  Author: CEphoto, Uwe Aranas
+  Licence: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+  Source: https://commons.wikimedia.org/wiki/File:Sungai-Sungai_Sabah_Pre-School-01.jpg
+
+makmal.jpg
+  Original: Sikuati Sabah UMS-Medical-School-03.jpg
+  Author: CEphoto, Uwe Aranas
+  Licence: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+  Source: https://commons.wikimedia.org/wiki/File:Sikuati_Sabah_UMS-Medical-School-03.jpg

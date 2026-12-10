@@ -1,0 +1,99 @@
+---
+import Logo from "../Logo.astro";
+import { firm } from "../../data/site";
+import { href, navFor, type Style } from "../../data/links";
+
+interface Props {
+  style: Style;
+  current: string;
+  overlay?: boolean;
+}
+const { style, current, overlay = false } = Astro.props;
+const links = navFor(style, current);
+---
+
+<header
+  class:list={[
+    "z-40",
+    overlay
+      ? "absolute inset-x-0 top-0 bg-gradient-to-b from-black/55 to-transparent text-white"
+      : "sticky top-0 border-b border-line bg-paper/95 text-ink backdrop-blur-md",
+  ]}
+>
+  <div class="mx-auto flex h-24 max-w-[90rem] items-center justify-between gap-4 px-5 sm:px-10">
+    <a href={href(style, "")} class="flex items-center gap-3 no-underline sm:gap-4">
+      <Logo class="h-9 w-auto shrink-0" />
+      <span class="flex flex-col leading-none">
+        <span class="text-base font-normal tracking-[0.25em] whitespace-nowrap sm:text-lg sm:tracking-[0.35em]">ARKITEK JAS</span>
+        <span class:list={["mt-1.5 text-sm tracking-[0.2em]", overlay ? "text-white/80" : "text-muted"]} lang="zh-Hans"
+          >{firm.nameZh}</span
+        >
+      </span>
+    </a>
+
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-9">
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={link.url}
+                aria-current={link.current ? "page" : undefined}
+                class:list={[
+                  "label block border-b py-2 no-underline transition-colors",
+                  link.current ? "border-current" : "border-transparent hover:border-current",
+                ]}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <!-- Phones and tablets: a real button opens a full-screen menu (keyboard + Esc work, no JS). -->
+    <button
+      type="button"
+      popovertarget="modern-menu"
+      class="label inline-flex min-h-12 items-center gap-3 lg:hidden"
+    >
+      Menu
+      <svg viewBox="0 0 24 24" class="size-6" aria-hidden="true">
+        <path d="M3 8h18M3 16h18" stroke="currentColor" stroke-width="1.5"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div id="modern-menu" popover class="m-0 h-dvh max-h-none w-full max-w-none border-0 bg-paper p-0 text-ink">
+    <div class="flex h-24 items-center justify-between px-5 sm:px-10">
+      <span class="text-lg tracking-[0.35em]">ARKITEK JAS</span>
+      <button
+        type="button"
+        popovertarget="modern-menu"
+        popovertargetaction="hide"
+        class="label inline-flex min-h-12 items-center">Close</button
+      >
+    </div>
+    <nav aria-label="Main" class="px-5 sm:px-10">
+      <ul class="border-t border-line">
+        {
+          links.map((link) => (
+            <li class="border-b border-line">
+              <a
+                href={link.url}
+                aria-current={link.current ? "page" : undefined}
+                class:list={[
+                  "flex min-h-18 items-center font-display text-4xl font-light no-underline",
+                  link.current && "italic",
+                ]}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

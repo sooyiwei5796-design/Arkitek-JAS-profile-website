@@ -1,0 +1,73 @@
+---
+import Portrait from "../Portrait.astro";
+import OrgChart from "../OrgChart.astro";
+import ProfileDialog from "../ProfileDialog.astro";
+import { team } from "../../data/site";
+
+const featured = team.filter((p) => p.featured);
+const others = team.filter((p) => !p.featured);
+---
+
+<main id="main" class="mx-auto max-w-[90rem] px-5 sm:px-10">
+  <header class="grid gap-8 border-b border-line pt-16 pb-16 lg:grid-cols-12 lg:pt-28">
+    <p class="enter label text-muted lg:col-span-3">Our people</p>
+    <div class="lg:col-span-8">
+      <h1 class="enter text-5xl leading-[1.05] sm:text-7xl" style="--d: 80ms">The <em class="italic">people</em> of Arkitek JAS</h1>
+      <p class="enter mt-8 max-w-2xl text-xl text-muted" style="--d: 160ms">
+        A small studio in Kota Kinabalu. Every project is led by a registered architect from first sketch to
+        handover.
+      </p>
+    </div>
+  </header>
+
+  <!-- Leadership -->
+  <section aria-labelledby="leaders-title" class="py-20 lg:py-28">
+    <h2 id="leaders-title" class="label !font-sans !font-medium !tracking-[0.2em] text-muted">Leadership</h2>
+    <ul class="mt-12 grid gap-16 md:grid-cols-2">
+      {
+        featured.map((p) => (
+          <li id={p.id}>
+            <Portrait person={p} class="max-w-md grayscale" />
+            <h3 class="mt-6 font-display text-4xl font-light">{p.name}</h3>
+            <p class="label mt-2 text-muted">{p.role}</p>
+            {p.credentials && <p class="mt-3 text-base text-muted">{p.credentials}</p>}
+            <p class="mt-5 line-clamp-3 max-w-xl text-base text-muted">{p.bio}</p>
+            <button type="button" data-open-dialog={`profile-${p.id}`} class="cta mt-6 cursor-pointer">
+              Read profile<span class="sr-only">: {p.name}</span> <span aria-hidden="true">→</span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Studio -->
+  <section aria-labelledby="studio-title" class="border-t border-line py-20 lg:py-28">
+    <h2 id="studio-title" class="label !font-sans !font-medium !tracking-[0.2em] text-muted">Studio</h2>
+    <ul class="mt-12 grid gap-12 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        others.map((p) => (
+          <li id={p.id}>
+            <Portrait person={p} class="max-w-xs grayscale" />
+            <h3 class="mt-5 font-display text-3xl font-light">{p.name}</h3>
+            <p class="label mt-2 text-muted">{p.role}</p>
+            <button type="button" data-open-dialog={`profile-${p.id}`} class="link mt-3 cursor-pointer text-base">
+              Read profile<span class="sr-only">: {p.name}</span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Organisation chart -->
+  <section aria-labelledby="org-title" class="border-t border-line py-20 lg:py-28">
+    <h2 id="org-title" class="text-5xl">How we are <em class="italic">organised</em></h2>
+    <p class="mt-4 text-base text-muted">Select a name to read the profile.</p>
+    <div class="mt-12">
+      <OrgChart variant="modern" dialogs />
+    </div>
+  </section>
+
+  {team.map((p) => <ProfileDialog person={p} />)}
+</main>

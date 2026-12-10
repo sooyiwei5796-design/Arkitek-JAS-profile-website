@@ -1,0 +1,89 @@
+---
+import PageLayout from "./PageLayout.astro";
+import Panel from "./Panel.astro";
+import Portrait from "../Portrait.astro";
+import { firm, stats, memberships, team } from "../../data/site";
+import { href } from "../../data/links";
+
+const style = "classic";
+const principal = team.find((p) => p.id === "principal")!;
+const timeline = [
+  { year: "1986–1990", text: "The Principal serves as Project Architect for the Universiti Brunei Darussalam campus." },
+  { year: "1991", text: "Arkitek JAS is founded in Kota Kinabalu." },
+  { year: "1992", text: "Registered with the State and Federal Ministry of Finance." },
+  { year: "Today", text: "Homes, shoplots, schools, laboratories and public buildings across Sabah, Labuan and Brunei." },
+];
+---
+
+<PageLayout title="About Arkitek JAS" intro={firm.intro}>
+  <Panel title="Company profile" id="profile">
+    <table class="w-full border border-line text-left text-base">
+      <caption class="sr-only">Company profile</caption>
+      <tbody class="divide-y divide-line">
+        <tr class="even:bg-surface">
+          <th scope="row" class="w-1/2 px-3 py-2 font-medium text-muted">Company name</th>
+          <td class="px-3 py-2 font-bold">{firm.name} <span lang="zh-Hans" class="font-normal">({firm.nameZh})</span></td>
+        </tr>
+        <tr class="even:bg-surface">
+          <th scope="row" class="px-3 py-2 font-medium text-muted">Established</th>
+          <td class="px-3 py-2 font-bold">{firm.established}</td>
+        </tr>
+        <tr class="even:bg-surface">
+          <th scope="row" class="px-3 py-2 font-medium text-muted">MOF registration</th>
+          <td class="px-3 py-2 font-bold">{firm.registration}</td>
+        </tr>
+        {
+          stats.slice(1).map((s) => (
+            <tr class="even:bg-surface">
+              <th scope="row" class="px-3 py-2 font-medium text-muted">{s.label}</th>
+              <td class="px-3 py-2 font-bold">{s.value}</td>
+            </tr>
+          ))
+        }
+        <tr class="even:bg-surface">
+          <th scope="row" class="px-3 py-2 font-medium text-muted">Office</th>
+          <td class="px-3 py-2">{firm.address.join(", ")}</td>
+        </tr>
+      </tbody>
+    </table>
+  </Panel>
+
+  <Panel title="Our history" id="history">
+    <ol class="divide-y divide-line">
+      {
+        timeline.map((t) => (
+          <li class="grid gap-1 py-3 sm:grid-cols-[9rem_1fr] sm:gap-4">
+            <span class="text-lg font-bold">{t.year}</span>
+            <span class="text-lg">{t.text}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </Panel>
+
+  <Panel title="Our Principal" id="principal">
+    <div class="grid gap-6 sm:grid-cols-[12rem_1fr]">
+      <Portrait person={principal} class="max-w-48 border border-line" />
+      <div>
+        <h3 class="text-2xl">{principal.name}</h3>
+        <p class="mt-1 text-lg font-semibold">{principal.role}</p>
+        <p class="mt-1 text-base text-muted">{principal.credentials}</p>
+        <p class="mt-4 text-lg">{principal.bio}</p>
+        <a href={href(style, "team")} class="link-inline mt-4 inline-block text-lg">Meet the whole team »</a>
+      </div>
+    </div>
+  </Panel>
+
+  <Panel title="Professional memberships" id="memberships">
+    <ul class="grid gap-4 sm:grid-cols-2">
+      {
+        memberships.map((m) => (
+          <li class="border border-line p-4">
+            <p class="text-xl font-bold">{m.code}</p>
+            <p class="text-base text-muted">{m.name}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Panel>
+</PageLayout>

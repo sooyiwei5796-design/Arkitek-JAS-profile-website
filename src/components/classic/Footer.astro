@@ -1,0 +1,42 @@
+---
+import { firm, usesStandInPhotos } from "../../data/site";
+import { navFor, type Style } from "../../data/links";
+
+interface Props {
+  style: Style;
+}
+const { style } = Astro.props;
+const links = navFor(style, "__none__");
+---
+
+<footer class="mt-10 border-t-2 border-ink text-ink">
+  <div class="mx-auto max-w-6xl px-5 py-8 text-center text-base">
+    <nav aria-label="Footer">
+      <ul class="flex flex-wrap justify-center gap-x-1 gap-y-2">
+        {
+          links.map((link, i) => (
+            <li class="flex items-center gap-1">
+              {i > 0 && <span aria-hidden="true" class="text-muted">|</span>}
+              <a href={link.url} class="link-inline px-2">{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <p class="mt-5 text-muted">{firm.address.join(", ")}</p>
+    <p class="mt-1 text-muted">
+      {firm.emails.map((email, i) => <>{i > 0 && " · "}<a href={`mailto:${email}`} class="link-inline">{email}</a></>)}
+    </p>
+    <p class="mt-5 text-sm text-muted">
+      © {new Date().getFullYear()} Arkitek JAS · MOF Reg. No. {firm.registration}. All rights reserved.
+    </p>
+    {
+      usesStandInPhotos && (
+        <p class="mt-2 text-sm text-muted">
+          Preview only: photos are stand-ins from Wikimedia Commons, not Arkitek JAS buildings.{" "}
+          <a href="/images/stand-in/CREDITS.txt" class="underline underline-offset-4">Photo credits</a>
+        </p>
+      )
+    }
+  </div>
+</footer>

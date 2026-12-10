@@ -1,0 +1,33 @@
+---
+// Staff photo, or a clearly labelled initials placeholder until real headshots arrive.
+import { initials, type Person } from "../data/site";
+
+interface Props {
+  person: Person;
+  class?: string;
+}
+const { person, class: className } = Astro.props;
+---
+
+{
+  person.photo ? (
+    <img
+      src={person.photo}
+      alt={`Portrait of ${person.name}`}
+      width="600"
+      height="750"
+      loading="lazy"
+      decoding="async"
+      class:list={["aspect-[4/5] w-full object-cover", className]}
+    />
+  ) : (
+    <div
+      class:list={["flex aspect-[4/5] w-full flex-col items-center justify-center bg-surface text-muted", className]}
+      role="img"
+      aria-label={`Photo of ${person.name} coming soon`}
+    >
+      <span class="text-6xl font-light tracking-wider" aria-hidden="true">{initials(person.name)}</span>
+      <span class="mt-3 text-sm text-muted" aria-hidden="true">Photo coming soon</span>
+    </div>
+  )
+}

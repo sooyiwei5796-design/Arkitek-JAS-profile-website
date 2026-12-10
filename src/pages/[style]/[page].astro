@@ -1,0 +1,58 @@
+---
+// About, Services, Projects and Contact for both styles. Home and Team have their own route files.
+import Base from "../../layouts/Base.astro";
+import ModernAbout from "../../components/modern/About.astro";
+import ModernServices from "../../components/modern/Services.astro";
+import ModernProjects from "../../components/modern/Projects.astro";
+import ModernContact from "../../components/modern/Contact.astro";
+import ClassicAbout from "../../components/classic/About.astro";
+import ClassicServices from "../../components/classic/Services.astro";
+import ClassicProjects from "../../components/classic/Projects.astro";
+import ClassicContact from "../../components/classic/Contact.astro";
+import type { Style } from "../../data/links";
+
+const pages = {
+  about: {
+    title: "About",
+    description:
+      "Arkitek JAS is an architectural practice in Kota Kinabalu, Sabah, founded in 1991. Company profile, history and registration.",
+    modern: ModernAbout,
+    classic: ClassicAbout,
+  },
+  services: {
+    title: "Services",
+    description:
+      "Architectural design, planning, project management and interior design in Sabah, from the first site visit to handover.",
+    modern: ModernServices,
+    classic: ClassicServices,
+  },
+  projects: {
+    title: "Projects",
+    description: "Selected buildings by Arkitek JAS across Sabah and Labuan: shoplots, school halls, laboratories and more.",
+    modern: ModernProjects,
+    classic: ClassicProjects,
+  },
+  contact: {
+    title: "Contact",
+    description: "Contact Arkitek JAS at Damai Plaza 3, Luyang, Kota Kinabalu, or send an enquiry online.",
+    modern: ModernContact,
+    classic: ClassicContact,
+  },
+};
+type Page = keyof typeof pages;
+
+export function getStaticPaths() {
+  const styles = ["modern", "classic"];
+  const names = ["about", "services", "projects", "contact"];
+  return styles.flatMap((style) => names.map((page) => ({ params: { style, page } })));
+}
+
+const style = Astro.params.style as Style;
+const page = Astro.params.page as Page;
+const { title, description } = pages[page];
+const Content = pages[page][style];
+---
+
+<Base title={title} description={description} style={style} current={page}>
+  <Content />
+</Base>

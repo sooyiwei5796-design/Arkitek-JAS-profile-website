@@ -1,0 +1,54 @@
+---
+import Panel from "./Panel.astro";
+import EnquiryForm from "../EnquiryForm.astro";
+import { firm } from "../../data/site";
+---
+
+<!-- Contact keeps the full width (no sidebar), so the form and address sit side by side. -->
+<main id="main" class="mx-auto max-w-6xl px-5 py-10">
+  <h1 class="text-4xl sm:text-5xl">Contact Us</h1>
+  <p class="mt-3 max-w-3xl text-xl text-muted">
+    Tell us about your site and what you would like to build. We reply to every enquiry by email.
+  </p>
+
+  <div class="mt-8 grid gap-5 lg:grid-cols-[1fr_22rem]">
+    <Panel title="Enquiries" id="enquiries">
+      <EnquiryForm variant="classic" />
+    </Panel>
+
+    <div class="space-y-5">
+      <Panel title="Our office" id="office">
+        <address class="text-lg not-italic">
+          {firm.address.map((line) => <span class="block">{line}</span>)}
+        </address>
+        <a href={firm.mapsUrl} class="link-inline mt-3 inline-block text-lg" rel="noopener">Open in Google Maps »</a>
+      </Panel>
+      <Panel title="Email" id="email">
+        <ul class="space-y-2 text-lg">
+          {firm.emails.map((email) => <li><a href={`mailto:${email}`} class="link-inline break-all">{email}</a></li>)}
+        </ul>
+        {
+          firm.phone && (
+            <p class="mt-4 text-lg">
+              Phone:{" "}
+              <a href={`tel:${firm.phone.replace(/[^+\d]/g, "")}`} class="link-inline">
+                {firm.phone}
+              </a>
+            </p>
+          )
+        }
+      </Panel>
+    </div>
+  </div>
+
+  <div class="mt-5">
+    <Panel title="Map" id="map">
+      <iframe
+        title="Map: Damai Plaza 3, Luyang, Kota Kinabalu"
+        src="https://www.google.com/maps?q=Damai+Plaza+3,+Jalan+Damai,+Luyang,+Kota+Kinabalu&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        class="h-96 w-full border border-line"></iframe>
+    </Panel>
+  </div>
+</main>

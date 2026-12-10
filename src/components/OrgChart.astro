@@ -1,0 +1,46 @@
+---
+// Organisation chart (in the spirit of adkoh.com/people). Connector lines show on wider
+// screens; on phones the boxes stack and each says who it reports to.
+import OrgBox from "./OrgBox.astro";
+import { team } from "../data/site";
+
+interface Props {
+  variant: "modern" | "classic";
+  /** When true, each box is a button that opens that person's profile dialog. */
+  dialogs?: boolean;
+}
+const { variant, dialogs = false } = Astro.props;
+
+const byId = (id: string) => team.find((p) => p.id === id)!;
+const line = variant === "classic" ? "bg-accent" : "bg-accent/40";
+const lineBorder = variant === "classic" ? "border-accent" : "border-accent/40";
+const common = { variant, dialogs };
+---
+
+<div class="mx-auto max-w-4xl" role="group" aria-label="Organisation chart">
+  <!-- Level 1: Principal, with Administration beside -->
+  <div class="grid items-center gap-4 md:grid-cols-[1fr_18rem_1fr] md:gap-0">
+    <div class="hidden md:block"></div>
+    <OrgBox person={byId("principal")} {...common} />
+    <div class="relative md:pl-8">
+      <span class={`absolute top-1/2 left-0 hidden h-0.5 w-8 ${line} md:block`} aria-hidden="true"></span>
+      <OrgBox person={byId("louisa")} label="Administration" reportsTo="Principal" {...common} />
+    </div>
+  </div>
+
+  <span class={`mx-auto hidden h-8 w-0.5 ${line} md:block`} aria-hidden="true"></span>
+
+  <!-- Level 2: Associate -->
+  <div class="mt-4 md:mx-auto md:mt-0 md:w-72">
+    <OrgBox person={byId("junaidi")} reportsTo="Principal" {...common} />
+  </div>
+
+  <span class={`mx-auto hidden h-8 w-0.5 ${line} md:block`} aria-hidden="true"></span>
+
+  <!-- Level 3: a bracket, then two boxes -->
+  <div class={`mx-auto hidden h-6 w-[calc(50%+1rem)] border-x-2 border-t-2 md:block ${lineBorder}`} aria-hidden="true"></div>
+  <div class="mt-4 grid gap-4 md:mt-0 md:grid-cols-2 md:gap-8">
+    <OrgBox person={byId("abdussalam")} reportsTo="Associate Architect" {...common} />
+    <OrgBox person={byId("cindy")} reportsTo="Associate Architect" {...common} />
+  </div>
+</div>

@@ -1,0 +1,16 @@
+---
+// Boxed panel with a coloured title bar: the building block of the classic style.
+interface Props {
+  title: string;
+  id: string;
+  class?: string;
+}
+const { title, id, class: className } = Astro.props;
+---
+
+<section aria-labelledby={id} class:list={["border border-line bg-paper", className]}>
+  <h2 id={id} class="border-b-2 border-ink px-6 py-3 text-lg font-bold tracking-wide uppercase">{title}</h2>
+  <div class="p-6 sm:p-8">
+    <slot />
+  </div>
+</section>

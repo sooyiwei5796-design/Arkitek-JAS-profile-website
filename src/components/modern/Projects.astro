@@ -1,0 +1,86 @@
+---
+import PageHeader from "./PageHeader.astro";
+import { projects } from "../../data/site";
+import { href } from "../../data/links";
+
+const style = "modern";
+---
+
+<main id="main">
+  <PageHeader
+    label="Works"
+    intro="A selection of completed buildings across Sabah and Labuan. More projects will be added."
+  >
+    Selected <em class="italic">works</em>
+  </PageHeader>
+
+  <!-- Index: jump to a project -->
+  <nav aria-label="Project index" class="mx-auto max-w-[90rem] px-5 sm:px-10">
+    <ol class="border-t border-ink">
+      {
+        projects.map((p) => (
+          <li class="border-b border-line">
+            <a
+              href={`#${p.slug}`}
+              class="group grid min-h-16 grid-cols-[3rem_1fr] items-center gap-4 py-4 no-underline sm:grid-cols-[4rem_1fr_16rem_10rem]"
+            >
+              <span class="label text-muted">{p.num}</span>
+              <span class="font-display text-2xl font-light group-hover:italic sm:text-3xl">{p.title}</span>
+              <span class="label hidden text-muted sm:block">{p.location}</span>
+              <span class="label hidden text-muted sm:block">{p.type}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+
+  <!-- Each project: large photo, then text and facts -->
+  <div class="mx-auto max-w-[90rem] px-5 sm:px-10">
+    {
+      projects.map((p, i) => (
+        <article id={p.slug} aria-labelledby={`${p.slug}-title`} class="scroll-mt-28 pt-24 lg:pt-36">
+          <img
+            src={p.image}
+            alt={`${p.title}, ${p.location}`}
+            width="1800"
+            height="1200"
+            loading={i === 0 ? "eager" : "lazy"}
+            decoding="async"
+            class:list={["w-full object-cover", i % 2 ? "aspect-[3/2] lg:ml-auto lg:w-10/12" : "aspect-[16/9]"]}
+          />
+          <div class="mt-10 grid gap-10 lg:grid-cols-12">
+            <div class="lg:col-span-5">
+              <p class="label text-muted">{p.num} · {p.type}</p>
+              <h2 id={`${p.slug}-title`} class="mt-4 text-4xl sm:text-5xl">
+                {p.title}
+              </h2>
+            </div>
+            <div class="lg:col-span-6 lg:col-start-7">
+              <p class="text-lg">{p.description}</p>
+              <dl class="mt-8 border-t border-line">
+                {[
+                  { label: "Location", value: p.location },
+                  { label: "Status", value: p.year ? `${p.status}, ${p.year}` : p.status },
+                  ...p.specs,
+                ].map((s) => (
+                  <div class="grid grid-cols-[9rem_1fr] gap-4 border-b border-line py-3">
+                    <dt class="label text-muted">{s.label}</dt>
+                    <dd class="text-base">{s.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <section aria-labelledby="cta-title" class="mt-28 border-t border-line">
+    <div class="mx-auto flex max-w-[90rem] flex-wrap items-end justify-between gap-8 px-5 py-20 sm:px-10 lg:py-28">
+      <h2 id="cta-title" class="text-5xl sm:text-6xl">Planning a <em class="italic">building?</em></h2>
+      <a href={href(style, "contact")} class="cta">Send an enquiry <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</main>

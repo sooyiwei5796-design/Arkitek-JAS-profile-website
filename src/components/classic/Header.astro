@@ -1,0 +1,53 @@
+---
+import Logo from "../Logo.astro";
+import { firm } from "../../data/site";
+import { href, navFor, type Style } from "../../data/links";
+
+interface Props {
+  style: Style;
+  current: string;
+}
+const { style, current } = Astro.props;
+const links = navFor(style, current);
+---
+
+<header class="bg-paper">
+  <!-- Banner -->
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-5 py-6">
+    <a href={href(style, "")} class="flex items-center gap-4 no-underline">
+      <Logo class="h-14 w-auto shrink-0 sm:h-16" />
+      <span class="flex flex-col">
+        <span class="text-2xl font-extrabold tracking-wide sm:text-3xl">ARKITEK JAS</span>
+        <span class="text-base text-muted" lang="zh-Hans">{firm.nameZh}</span>
+      </span>
+    </a>
+    <div class="hidden text-right text-base sm:block">
+      <p class="text-muted">Enquiries</p>
+      <a href={`mailto:${firm.emails[0]}`} class="link-inline">{firm.emails[0]}</a>
+    </div>
+  </div>
+
+  <!-- Tab bar: always visible, never hidden behind a menu button -->
+  <nav aria-label="Main" class="border-b-2 border-ink">
+    <ul class="mx-auto grid max-w-6xl grid-cols-3 gap-1 px-5 sm:flex sm:gap-1.5">
+      {
+        links.map((link) => (
+          <li>
+            <a
+              href={link.url}
+              aria-current={link.current ? "page" : undefined}
+              class:list={[
+                "flex min-h-12 items-center justify-center rounded-t-lg border border-b-0 px-5 text-base font-semibold no-underline transition-colors",
+                link.current
+                  ? "border-accent bg-accent text-white"
+                  : "border-line bg-paper text-ink hover:bg-surface",
+              ]}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>

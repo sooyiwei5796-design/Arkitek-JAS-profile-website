@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Services — Arkitek JAS</title>
+    <title>Services | Arkitek JAS — Consultancy & Design</title>
 
     <style>
       * {
@@ -17,6 +17,118 @@
         background-color: #f8f8f6;
         color: #171717;
         line-height: 1.6;
+      }
+
+      /* Navigation Bar */
+      header {
+        background-color: #171717;
+        color: #ffffff;
+        padding: 20px 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 200;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .logo svg {
+        width: 75px;
+        height: 60px;
+        flex-shrink: 0;
+        background-color: #ffffff;
+        padding: 4px;
+      }
+
+      .logo-text h2 {
+        font-size: 22px;
+        letter-spacing: 1px;
+      }
+
+      .logo-text p {
+        color: #c5a880;
+        font-size: 12px;
+        letter-spacing: 3px;
+        margin-top: 5px;
+      }
+
+      /* Pure CSS Menu Toggle */
+      #menu-toggle {
+        display: none;
+      }
+
+      .menu-btn {
+        font-size: 28px;
+        cursor: pointer;
+        color: #ffffff;
+        padding: 5px 10px;
+        user-select: none;
+        transition: color 0.2s ease;
+      }
+
+      .menu-btn:hover {
+        color: #c5a880;
+      }
+
+      .nav-drawer {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 5%;
+        background-color: #171717;
+        border-top: 1px solid #333333;
+        min-width: 220px;
+        padding: 15px 0;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        z-index: 210;
+      }
+
+      #menu-toggle:checked ~ .nav-drawer {
+        display: block;
+      }
+
+      .nav-drawer a {
+        display: block;
+        color: #ffffff;
+        text-decoration: none;
+        padding: 12px 25px;
+        font-size: 14px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        transition:
+          background-color 0.2s ease,
+          color 0.2s ease;
+      }
+
+      .nav-drawer a:hover,
+      .nav-drawer a.active-link {
+        background-color: #262626;
+        color: #c5a880;
+      }
+
+      /* Footer */
+      footer {
+        background-color: #171717;
+        color: #aaaaaa;
+        padding: 36px 8%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        font-size: 13px;
+      }
+
+      footer strong {
+        color: #ffffff;
       }
 
       .services {
@@ -112,6 +224,29 @@
       }
 
       @media screen and (max-width: 768px) {
+        header {
+          padding: 15px 5%;
+        }
+
+        .logo svg {
+          width: 60px;
+          height: 48px;
+        }
+
+        .logo-text h2 {
+          font-size: 17px;
+        }
+
+        .logo-text p {
+          font-size: 9px;
+          letter-spacing: 2px;
+        }
+
+        .nav-drawer {
+          right: 0;
+          width: 100%;
+        }
+
         .services-header h1 {
           font-size: 28px;
         }
@@ -124,6 +259,57 @@
   </head>
 
   <body>
+    <!-- Navigation Bar -->
+    <header>
+      <a href="index.html" class="logo">
+        <svg
+          viewBox="0 0 140 105"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-label="Arkitek JAS Logo"
+        >
+          <polygon
+            points="12,36 74,14 130,36 123,39 74,20 19,39"
+            fill="#CFC0B8"
+          />
+          <polygon points="12,36 19,39 19,56 12,53" fill="#8E7E76" />
+          <polygon points="19,39 74,20 74,36 19,56" fill="#6E5F58" />
+          <polygon points="74,20 123,39 123,56 74,36" fill="#8C7B73" />
+          <polygon points="123,39 130,36 130,53 123,56" fill="#5C4E48" />
+
+          <polygon points="21,45 68,28 73,30 26,47" fill="#D6C7BF" />
+          <polygon points="21,45 26,47 26,62 21,60" fill="#8E7E76" />
+          <polygon points="26,47 73,30 73,45 26,62" fill="#A6958D" />
+
+          <polygon points="30,60 74,43 118,60 74,78" fill="#DED0C8" />
+          <polygon points="46,60 74,49 102,60 74,71" fill="#ffffff" />
+          <polygon points="46,60 74,49 74,54 52,62" fill="#7D6E67" />
+          <polygon points="74,49 102,60 96,62 74,54" fill="#9A8981" />
+          <polygon points="30,60 74,78 74,88 30,70" fill="#8E7E76" />
+          <polygon points="74,78 118,60 118,70 74,88" fill="#B2A29A" />
+        </svg>
+
+        <div class="logo-text">
+          <h2>ARKITEK JAS</h2>
+          <p>CONSULTANCY &amp; DESIGN</p>
+        </div>
+      </a>
+
+      <input type="checkbox" id="menu-toggle" />
+      <label for="menu-toggle" class="menu-btn" aria-label="Toggle Menu"
+        >&#9776;</label
+      >
+
+      <nav class="nav-drawer">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="staff.html">Staff</a>
+        <a href="staff.html#principal">Principal Architect</a>
+        <a href="services.html" class="active-link">Services</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </header>
+
     <section class="services">
       <div class="services-header">
         <h1>Services</h1>
@@ -231,5 +417,10 @@
         </details>
       </div>
     </section>
+    <!-- Footer -->
+    <footer>
+      <div>&copy; 2026 <strong>ARKITEK JAS</strong>. All rights reserved.</div>
+      <div>Damai Plaza, Kota Kinabalu, Sabah</div>
+    </footer>
   </body>
 </html>

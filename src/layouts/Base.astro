@@ -1,0 +1,69 @@
+---
+import "../styles/global.css";
+import ModernHeader from "../components/modern/Header.astro";
+import ModernFooter from "../components/modern/Footer.astro";
+import ClassicHeader from "../components/classic/Header.astro";
+import ClassicFooter from "../components/classic/Footer.astro";
+import { firm } from "../data/site";
+
+export type Style = "modern" | "classic";
+
+interface Props {
+  title: string;
+  description?: string;
+  style?: Style;
+  current?: string; // nav href of the current page, "" for Home
+  overlay?: boolean; // Modern home: header sits over the full-screen photo
+}
+
+const { title, description = firm.intro, style, current = "", overlay = false } = Astro.props;
+const fullTitle = title === firm.name ? `${firm.name} | Architects in Kota Kinabalu, Sabah` : `${title} | ${firm.name}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <!-- Prototype stage: keep these pages out of search results. Remove at launch. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-style={style}>
+    <a
+      href="#main"
+      class="sr-only z-50 bg-ink px-4 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      >Skip to content</a
+    >
+
+    {style === "modern" && <ModernHeader style={style} current={current} overlay={overlay} />}
+    {style === "classic" && <ClassicHeader style={style} current={current} />}
+
+    <slot />
+
+    {style === "modern" && <ModernFooter style={style} />}
+    {style === "classic" && <ClassicFooter style={style} />}
+
+    <script>
+      // Open/close native <dialog>s. Esc, focus trapping and focus return come from the browser.
+      document.addEventListener("click", (event) => {
+        const target = event.target as HTMLElement;
+        const opener = target.closest<HTMLElement>("[data-open-dialog]");
+        if (opener) {
+          const dialog = document.getElementById(opener.dataset.openDialog ?? "");
+          if (dialog instanceof HTMLDialogElement) dialog.showModal();
+          return;
+        }
+        if (target.closest("[data-close-dialog]")) {
+          target.closest("dialog")?.close();
+          return;
+        }
+        // Click on the dark backdrop (outside the box) closes the dialog.
+        if (target instanceof HTMLDialogElement) target.close();
+      });
+    </script>
+  </body>
+</html>

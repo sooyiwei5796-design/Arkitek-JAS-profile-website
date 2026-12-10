@@ -1,0 +1,61 @@
+---
+import PageHeader from "./PageHeader.astro";
+import EnquiryForm from "../EnquiryForm.astro";
+import { firm } from "../../data/site";
+---
+
+<main id="main">
+  <PageHeader
+    label="Contact"
+    intro="Tell us about your site and what you would like to build. We reply to every enquiry by email."
+  >
+    Begin a <em class="italic">conversation.</em>
+  </PageHeader>
+
+  <div class="mx-auto grid max-w-[90rem] gap-16 px-5 pb-24 sm:px-10 lg:grid-cols-12 lg:pb-36">
+    <!-- Enquiry form -->
+    <section aria-labelledby="form-title" class="lg:col-span-6">
+      <h2 id="form-title" class="label !font-sans !font-medium !tracking-[0.2em] text-muted">Enquiries</h2>
+      <div class="mt-8">
+        <EnquiryForm variant="modern" />
+      </div>
+    </section>
+
+    <!-- Studio details -->
+    <section aria-labelledby="studio-title" class="lg:col-span-5 lg:col-start-8">
+      <h2 id="studio-title" class="label !font-sans !font-medium !tracking-[0.2em] text-muted">Studio</h2>
+      <address class="mt-8 font-display text-3xl leading-snug font-light not-italic">
+        {firm.address.map((line) => <span class="block">{line}</span>)}
+      </address>
+      <dl class="mt-10 border-t border-line">
+        <div class="border-b border-line py-4">
+          <dt class="label text-muted">Email</dt>
+          <dd class="mt-2 space-y-1">
+            {firm.emails.map((email) => <a href={`mailto:${email}`} class="link block w-fit break-all text-lg">{email}</a>)}
+          </dd>
+        </div>
+        {
+          firm.phone && (
+            <div class="border-b border-line py-4">
+              <dt class="label text-muted">Phone</dt>
+              <dd class="mt-2">
+                <a href={`tel:${firm.phone.replace(/[^+\d]/g, "")}`} class="link text-lg">{firm.phone}</a>
+              </dd>
+            </div>
+          )
+        }
+      </dl>
+      <a href={firm.mapsUrl} class="cta mt-10" rel="noopener">Open in Google Maps <span aria-hidden="true">→</span></a>
+    </section>
+  </div>
+
+  <!-- Map -->
+  <div class="mx-auto max-w-[90rem] px-5 pb-24 sm:px-10">
+    <iframe
+      title="Map: Damai Plaza 3, Luyang, Kota Kinabalu"
+      src="https://www.google.com/maps?q=Damai+Plaza+3,+Jalan+Damai,+Luyang,+Kota+Kinabalu&output=embed"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      class="aspect-[21/9] min-h-80 w-full border border-line grayscale"></iframe>
+  </div>
+</main>

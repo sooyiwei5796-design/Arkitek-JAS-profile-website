@@ -1,0 +1,169 @@
+@import "@fontsource-variable/jost";
+@import "@fontsource/cormorant-garamond/300.css";
+@import "@fontsource/cormorant-garamond/300-italic.css";
+@import "@fontsource/cormorant-garamond/400.css";
+@import "tailwindcss";
+
+/*
+  Monochrome, like most architecture sites: white pages, black type, light grey lines.
+  The photographs and the logo carry the colour. Contrast on white: ink 18:1, muted 7.5:1.
+*/
+@theme {
+  --font-sans: "Jost Variable", "Jost", system-ui, -apple-system, "Segoe UI", "Microsoft YaHei",
+    "PingFang SC", "Noto Sans SC", sans-serif;
+  /* Display serif for the Modern style's headings (light, like ALM / Kerry Hill). */
+  --font-display: "Cormorant Garamond", Georgia, "Songti SC", serif;
+
+  --color-paper: #ffffff;
+  --color-surface: #f5f5f5; /* only for small fills: placeholders, table rows, hover chips */
+  --color-line: #e3e3e3;
+  --color-ink: #141414;
+  --color-muted: #555555;
+  --color-accent: #141414;
+  --color-accent-dark: #3a3a3a;
+  --color-accent-soft: #f5f5f5;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-enter: enter 0.9s var(--ease-out-soft) both;
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+    interpolate-size: allow-keywords;
+  }
+
+  body {
+    @apply bg-paper font-sans text-lg leading-relaxed text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply leading-tight font-semibold text-balance;
+  }
+
+  /* Modern style: light serif headings, editorial. */
+  [data-style="modern"] :is(h1, h2) {
+    @apply font-display font-light tracking-normal;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  /* Native dialog: Esc closes it, focus stays inside, page behind cannot scroll. */
+  dialog {
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop {
+    background: rgb(20 20 20 / 0.45);
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  /* Smooth open/close for <details> where the browser supports it. */
+  details::details-content {
+    transition:
+      height 0.35s var(--ease-out-soft),
+      content-visibility 0.35s allow-discrete;
+    height: 0;
+    overflow: clip;
+  }
+  details[open]::details-content {
+    height: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* One button family: pill, at least 48px tall, steps on hover and presses on click. */
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold no-underline transition duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98];
+  }
+  .btn-primary {
+    @apply bg-accent text-white hover:bg-accent-dark;
+  }
+  .btn-outline {
+    @apply border border-ink/25 bg-paper text-ink hover:border-ink;
+  }
+
+  /* Text link with an underline that draws in on hover. */
+  .link {
+    @apply font-semibold text-ink no-underline;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1.5px no-repeat;
+    transition: background-size 0.3s var(--ease-out-soft);
+  }
+  .link:hover,
+  .link:focus-visible {
+    background-size: 100% 1.5px;
+  }
+  /* In running text links stay underlined so they are easy to spot. */
+  .link-inline {
+    @apply font-semibold text-ink underline decoration-1 underline-offset-4 hover:decoration-2;
+  }
+
+  /* Small uppercase label with wide letter-spacing (menus, captions, section labels). */
+  .label {
+    @apply text-[0.95rem] font-medium tracking-[0.2em] uppercase;
+  }
+
+  /* Editorial text link: uppercase, spaced, thin underline that grows on hover. */
+  .cta {
+    @apply inline-flex min-h-11 items-center gap-3 border-b border-current pb-1 text-[0.95rem] font-medium tracking-[0.2em] uppercase no-underline transition-[gap] duration-300 hover:gap-5;
+  }
+
+  /* Hero entrance: plays once on load. Use style="--d: 120ms" to stagger. */
+  .enter {
+    animation: var(--animate-enter);
+    animation-delay: var(--d, 0ms);
+  }
+
+  /* Photo inside a frame zooms slightly when its card is hovered. */
+  .zoom-frame {
+    @apply overflow-hidden;
+  }
+  .zoom-frame img {
+    @apply transition-transform duration-500 ease-out;
+  }
+  .group:hover .zoom-frame img {
+    transform: scale(1.03);
+  }
+
+  /* Slow settle of the hero photo on load (once). */
+  .settle {
+    animation: settle 2.4s var(--ease-out-soft) both;
+  }
+  @keyframes settle {
+    from {
+      transform: scale(1.08);
+    }
+    to {
+      transform: none;
+    }
+  }
+}

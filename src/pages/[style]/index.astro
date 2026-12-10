@@ -1,0 +1,15 @@
+---
+import Base from "../../layouts/Base.astro";
+import ModernHome from "../../components/modern/Home.astro";
+import ClassicHome from "../../components/classic/Home.astro";
+import type { Style } from "../../data/links";
+
+export function getStaticPaths() {
+  return [{ params: { style: "modern" } }, { params: { style: "classic" } }];
+}
+const style = Astro.params.style as Style;
+---
+
+<Base title="Arkitek JAS" style={style} current="" overlay={style === "modern"}>
+  {style === "modern" ? <ModernHome /> : <ClassicHome />}
+</Base>

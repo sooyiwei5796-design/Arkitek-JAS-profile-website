@@ -1,0 +1,32 @@
+---
+import type { Person } from "../data/site";
+
+interface Props {
+  person: Person;
+  variant: "modern" | "classic";
+  label?: string; // role shown in the box (defaults to person.role)
+  reportsTo?: string; // shown only on phones, where connector lines are hidden
+  dialogs?: boolean;
+}
+const { person, variant, label = person.role, reportsTo, dialogs = false } = Astro.props;
+
+const classic = variant === "classic";
+const boxClass = classic
+  ? "border-2 border-accent bg-accent text-white"
+  : "border border-line border-t-2 border-t-ink bg-paper text-ink";
+const subClass = classic ? "text-white/90" : "text-muted";
+const Tag = dialogs ? "button" : "div";
+---
+
+<Tag
+  {...dialogs ? { type: "button", "data-open-dialog": `profile-${person.id}` } : {}}
+  class:list={[
+    "block w-full px-4 py-3 text-center",
+    boxClass,
+    dialogs && (classic ? "cursor-pointer hover:bg-accent-dark" : "cursor-pointer transition-colors hover:border-ink"),
+  ]}
+>
+  <span class="block font-bold uppercase">{person.name}</span>
+  <span class:list={["block text-sm uppercase", subClass]}>{label}</span>
+  {reportsTo && <span class:list={["mt-1 block text-sm md:hidden", subClass]}>Reports to the {reportsTo}</span>}
+</Tag>

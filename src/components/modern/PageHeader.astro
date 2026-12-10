@@ -1,0 +1,16 @@
+---
+// Opening of every inner Modern page: small label, large light serif title, one line of text.
+interface Props {
+  label: string;
+  intro?: string;
+}
+const { label, intro } = Astro.props;
+---
+
+<header class="mx-auto grid max-w-[90rem] gap-8 px-5 pt-16 pb-16 sm:px-10 lg:grid-cols-12 lg:pt-28 lg:pb-24">
+  <p class="enter label text-muted lg:col-span-3">{label}</p>
+  <div class="lg:col-span-8">
+    <h1 class="enter text-5xl leading-[1.05] sm:text-7xl" style="--d: 80ms"><slot /></h1>
+    {intro && <p class="enter mt-8 max-w-2xl text-xl text-muted" style="--d: 160ms">{intro}</p>}
+  </div>
+</header>

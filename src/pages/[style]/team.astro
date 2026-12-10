@@ -1,0 +1,20 @@
+---
+import Base from "../../layouts/Base.astro";
+import ModernTeam from "../../components/modern/Team.astro";
+import ClassicTeam from "../../components/classic/Team.astro";
+import type { Style } from "../../data/links";
+
+export function getStaticPaths() {
+  return [{ params: { style: "modern" } }, { params: { style: "classic" } }];
+}
+const style = Astro.params.style as Style;
+---
+
+<Base
+  title="Team"
+  description="Meet the architects and staff of Arkitek JAS, Kota Kinabalu, led by Principal Architect Ar. Soo Joow Aon."
+  style={style}
+  current="team"
+>
+  {style === "modern" ? <ModernTeam /> : <ClassicTeam />}
+</Base>
