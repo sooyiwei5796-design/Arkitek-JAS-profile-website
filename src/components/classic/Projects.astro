@@ -47,6 +47,11 @@ import { projects } from "../../data/site";
           decoding="async"
           class="aspect-[3/2] w-full border border-line object-cover"
         />
+        <ul class="mt-3 grid grid-cols-3 gap-3" aria-label={`More photos of ${p.title}`}>
+          {p.gallery.map((g) => (
+            <li><img src={g} alt="" width="1080" height="720" loading="lazy" decoding="async" class="aspect-[3/2] w-full object-cover" /></li>
+          ))}
+        </ul>
         <p class="mt-5 text-lg">{p.description}</p>
         <table class="mt-5 w-full border border-line text-left text-base">
           <caption class="sr-only">Project details</caption>

@@ -26,7 +26,7 @@ For **each** project, please confirm or supply:
 
 | | Layang Layang, Mount Kinabalu | Matunggong Shoplots | Dewan SK Rancha-Rancha | Makmal Veterinar Kinarut |
 |---|---|---|---|---|
-| Real photo (landscape, at least 1600 px wide) | missing | missing | missing | missing |
+| Real photo | received (Drive, 10 Dec 2026) | received | received | received |
 | Location wording | Mount Kinabalu, Ranau | Matunggong, Kudat | **Rancha-Rancha, Labuan?** (old page said only "Rancha Rancha"; photo name says Labuan) | Kinarut, Papar |
 | Year completed | ? | ? | ? | ? |
 | Client (e.g. JKR, Sabah Parks, private) and OK to name them? | ? | ? | ? | ? |
@@ -36,6 +36,12 @@ For **each** project, please confirm or supply:
 - [ ] **Layang Layang**: the description says "two-storey, elevated steel frame, climber rest facility". Correct? Is it the Layang Layang staff quarters/hostel or the rest shelter?
 - [ ] **Dewan SK Rancha-Rancha**: the old text says both "steel truss roof" and "reinforced concrete columns" and "timber-toned louvres". Which is right?
 - [ ] **Makmal Veterinar Kinarut**: department name for the client (Jabatan Perkhidmatan Veterinar Sabah?).
+- [ ] **New projects from the Drive folder (added 10 Dec 2026).** Text below was written from the photos only; please confirm or correct:
+  - **IPG Kampus Gaya**: location "Kota Kinabalu"? Which buildings did the firm design (admin block, Dewan Besar & Auditorium, open plaza)? Year?
+  - **SK Sook, Keningau**: location "Sook, Keningau"? Which blocks were the firm's? Year?
+  - **Andrew Liaw House**: which town? Is it OK to show the owner's name, or call it "Private residence"? How many storeys?
+  - **Makmal Veterinar Kinarut**: the site now names the client "Jabatan Perkhidmatan Veterinar Sabah" (from the signboard in the photos). OK to name?
+- [ ] **Bigger photos if available.** Most Drive photos are 1080 px wide, fine for cards but soft on large screens. Originals (2000 px or more) would look sharper. 7 HEIC photos (Layang Layang 14–17, Andrew Liaw House 10–12) were not used.
 - [ ] **More projects?** The principal's history mentions Universiti Brunei Darussalam, mosques, hospitals, resorts, shopping complexes, offices, schools, housing, banks. Any of these the firm can show (with photos and permission)? 6–9 projects fill the grid better than 4.
 - [ ] **Project categories** to filter by, if more projects come: Institutional / Commercial / Residential / Public?
 

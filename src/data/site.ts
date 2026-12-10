@@ -2,10 +2,10 @@
 // Items marked "CONFIRM" are listed in CLIENT-CHECKLIST.md.
 
 const img = (name: string) => `/images/${encodeURIComponent(name)}`;
-// TEMPORARY stand-in photos (Wikimedia Commons, see public/images/stand-in/CREDITS.txt).
-// They are NOT the firm's buildings. Swap back to img(...) with the client's photos before launch.
-const standIn = (slug: string) => `/images/stand-in/${slug}.jpg`;
-export const usesStandInPhotos = true;
+// Project photos from the firm (Google Drive, Dec 2026), cropped to 3:2 in public/images/projects/<slug>/.
+const photo = (slug: string) => `/images/projects/${slug}/main.jpg`;
+const gallery = (slug: string) => [1, 2, 3].map((n) => `/images/projects/${slug}/${n}.jpg`);
+export const usesStandInPhotos = false;
 
 export const firm = {
   name: "Arkitek JAS",
@@ -119,6 +119,7 @@ export type Project = {
   status: string;
   year: string | null;
   image: string;
+  gallery: string[];
   summary: string;
   description: string;
   specs: { label: string; value: string }[];
@@ -131,9 +132,10 @@ export const projects: Project[] = [
     title: "Layang Layang, Mount Kinabalu",
     location: "Mount Kinabalu, Ranau, Sabah",
     type: "Mountain facility",
-    status: "Completed",
+    status: "Completed", // CONFIRM
     year: null, // CONFIRM
-    image: standIn("layang"),
+    image: photo("layang-layang"),
+    gallery: gallery("layang-layang"),
     summary:
       "A two-storey mountain lodge and climbers' rest stop, raised on steel columns over steep ground.",
     description:
@@ -144,32 +146,54 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "matunggong",
+    slug: "ipg-gaya",
     num: "02",
-    title: "Matunggong Shoplots",
-    location: "Matunggong, Kudat, Sabah",
-    type: "Commercial",
-    status: "Completed",
-    year: null,
-    image: standIn("shoplots"),
+    title: "IPG Kampus Gaya",
+    location: "Kota Kinabalu, Sabah", // CONFIRM
+    type: "Institutional",
+    status: "Completed", // CONFIRM
+    year: null, // CONFIRM
+    image: photo("ipg-gaya"),
+    gallery: gallery("ipg-gaya"),
     summary:
-      "A single-storey row of shoplots with deep eaves, shaded walkways and forecourt parking.",
+      "Buildings for a teacher training campus: a multi-storey administration block, a main hall and auditorium, and a glass-roofed plaza.",
     description:
-      "Shoplots arranged around an open forecourt, with deep roof overhangs against tropical rain, raised roof vents for natural airflow, and clear covered walkways for shoppers.",
+      "A multi-storey administration block with patterned wall panels and a deep entrance canopy, a main hall and auditorium (Dewan Besar & Auditorium) with a timber sports floor, stage and upper gallery, and a daylit open plaza under a glazed roof that links the teaching spaces.",
     specs: [
-      { label: "Type", value: "Single-storey shoplots" },
-      { label: "Key features", value: "Deep eaves, clerestory roof vents" },
+      { label: "Type", value: "Teacher training campus buildings" },
+      { label: "Key spaces", value: "Administration block, main hall and auditorium, open plaza" },
+    ],
+  },
+  {
+    slug: "makmal-veterinar-kinarut",
+    num: "03",
+    title: "Makmal Veterinar Kinarut",
+    location: "Kinarut, Papar, Sabah",
+    type: "Institutional",
+    status: "Completed", // CONFIRM
+    year: null, // CONFIRM
+    image: photo("makmal-veterinar-kinarut"),
+    gallery: gallery("makmal-veterinar-kinarut"),
+    summary:
+      "A two-storey veterinary laboratory with a covered drop-off, sun-shading screens and organised parking.",
+    description:
+      "A purpose-built laboratory for the Sabah Veterinary Services Department, finished in white render with maroon trim. Vertical screens shade the main wall, a deep covered porch shelters the entrance, and a guard house controls the gate.",
+    specs: [
+      { label: "Type", value: "Veterinary laboratory" },
+      { label: "Client", value: "Jabatan Perkhidmatan Veterinar Sabah" }, // CONFIRM OK to name
+      { label: "Key features", value: "Covered drop-off, sun-shading screens" },
     ],
   },
   {
     slug: "dewan-sk-rancha-rancha",
-    num: "03",
+    num: "04",
     title: "Dewan SK Rancha-Rancha",
     location: "Rancha-Rancha, Labuan", // CONFIRM
     type: "School hall",
-    status: "Completed",
-    year: null,
-    image: standIn("dewan"),
+    status: "Completed", // CONFIRM
+    year: null, // CONFIRM
+    image: photo("dewan-sk-rancha-rancha"),
+    gallery: gallery("dewan-sk-rancha-rancha"),
     summary:
       "A school multi-purpose hall and covered court with louvred screens for cross-ventilation.",
     description:
@@ -180,21 +204,60 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "makmal-veterinar-kinarut",
-    num: "04",
-    title: "Makmal Veterinar Kinarut",
-    location: "Kinarut, Papar, Sabah",
-    type: "Institutional",
-    status: "Completed",
-    year: null,
-    image: standIn("makmal"),
+    slug: "matunggong",
+    num: "05",
+    title: "Matunggong Shoplots",
+    location: "Matunggong, Kudat, Sabah",
+    type: "Commercial",
+    status: "Completed", // CONFIRM
+    year: null, // CONFIRM
+    image: photo("matunggong"),
+    gallery: gallery("matunggong"),
     summary:
-      "A two-storey veterinary laboratory with horizontal sun-shading louvres and organised parking.",
+      "A single-storey row of shoplots with deep eaves, shaded walkways and forecourt parking.",
     description:
-      "A purpose-built veterinary laboratory block with a side wing, finished in white render with dark horizontal louvres and sun-shading fins over the upper windows.",
+      "Shoplots arranged around an open forecourt, with deep roof overhangs against tropical rain, raised roof vents for natural airflow, and clear covered walkways for shoppers.",
     specs: [
-      { label: "Type", value: "Veterinary laboratory" },
-      { label: "Key features", value: "Horizontal louvres, sun fins" },
+      { label: "Type", value: "Single-storey shoplots" },
+      { label: "Key features", value: "Deep eaves, clerestory roof vents" },
+    ],
+  },
+  {
+    slug: "sk-sook-keningau",
+    num: "06",
+    title: "SK Sook, Keningau",
+    location: "Sook, Keningau, Sabah", // CONFIRM
+    type: "School",
+    status: "Completed", // CONFIRM
+    year: null, // CONFIRM
+    image: photo("sk-sook-keningau"),
+    gallery: gallery("sk-sook-keningau"),
+    summary:
+      "Single-storey school blocks linked by covered walkways, with a large open-sided hall under a steel roof.",
+    description:
+      "Low classroom and office blocks in pale blue and green, joined by covered walkways so pupils stay dry between buildings. A large open-sided hall under exposed steel roof trusses gives shade and airflow for assemblies and events.",
+    specs: [
+      { label: "Type", value: "Primary school buildings" },
+      { label: "Key features", value: "Covered walkways, open-sided steel-roof hall" },
+    ],
+  },
+  {
+    slug: "andrew-liaw-house",
+    num: "07",
+    title: "Andrew Liaw House",
+    location: "Sabah", // CONFIRM town
+    type: "Residential",
+    status: "Completed", // CONFIRM
+    year: null, // CONFIRM
+    image: photo("andrew-liaw-house"),
+    gallery: gallery("andrew-liaw-house"),
+    summary:
+      "A five-storey private residence on a terraced hillside lot, with balconies on every floor and deep eaves.",
+    description:
+      "A multi-storey house set above a stone retaining wall. Each floor opens onto a balcony, wide eaves shade the upper rooms, and timber-tone panels and a slatted boundary fence warm the white walls.",
+    specs: [
+      { label: "Type", value: "Private residence" },
+      { label: "Key features", value: "Balconies on each floor, deep eaves" },
     ],
   },
 ];

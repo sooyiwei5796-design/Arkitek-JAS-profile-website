@@ -21,15 +21,22 @@ const base = href(style, "projects");
       <section aria-labelledby={p.slug}>
         <SectionTitle id={p.slug}>{p.title}</SectionTitle>
         <div class="mt-5 grid gap-6 lg:grid-cols-[1.2fr_1fr]">
-          <img
-            src={p.image}
-            alt={`${p.title}, ${p.location}`}
-            width="1800"
-            height="1200"
-            loading={i === 0 ? "eager" : "lazy"}
-            decoding="async"
-            class="aspect-[3/2] w-full object-cover"
-          />
+          <div>
+            <img
+              src={p.image}
+              alt={`${p.title}, ${p.location}`}
+              width="1800"
+              height="1200"
+              loading={i === 0 ? "eager" : "lazy"}
+              decoding="async"
+              class="aspect-[3/2] w-full object-cover"
+            />
+            <ul class="mt-3 grid grid-cols-3 gap-3" aria-label={`More photos of ${p.title}`}>
+              {p.gallery.map((g) => (
+                <li><img src={g} alt="" width="1080" height="720" loading="lazy" decoding="async" class="aspect-[3/2] w-full object-cover" /></li>
+              ))}
+            </ul>
+          </div>
           <div>
             <p class="text-lg">{p.description}</p>
             <table class="mt-4 w-full border border-line text-left text-base">

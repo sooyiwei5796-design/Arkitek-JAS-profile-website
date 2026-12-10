@@ -59,7 +59,7 @@ const hero = projects[0];
       <Panel title="Our projects" id="home-projects">
         <ul class="grid gap-5 sm:grid-cols-2">
           {
-            projects.map((p) => (
+            projects.slice(0, 6).map((p) => (
               <li class="overflow-hidden rounded-lg border border-line">
                 <a href={`${href(style, "projects")}#${p.slug}`} class="group block no-underline">
                   <div class="zoom-frame">

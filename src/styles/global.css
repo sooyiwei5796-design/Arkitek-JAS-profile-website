@@ -176,7 +176,7 @@
 body[data-style="classic2"] {
   background:
     linear-gradient(rgb(20 20 20 / 0.35), rgb(20 20 20 / 0.55)),
-    #2b2b2b url("/images/stand-in/layang.jpg") center / cover no-repeat;
+    #2b2b2b url("/images/projects/layang-layang/main.jpg") center / cover no-repeat;
 }
 @media (min-width: 1024px) {
   body[data-style="classic2"] {
